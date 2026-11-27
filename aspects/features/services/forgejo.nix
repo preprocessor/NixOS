@@ -57,9 +57,14 @@
       services.nginx.virtualHosts.${cfg.settings.server.DOMAIN} = {
         enableACME = true;
         forceSSL = true;
-        locations."/" = {
-          proxyPass = "http://${cfg.settings.server.HTTP_ADDR}:${toString cfg.settings.server.HTTP_PORT}";
-          proxyWebsockets = true;
+        locations = {
+          "/" = {
+            proxyPass = "http://${cfg.settings.server.HTTP_ADDR}:${toString cfg.settings.server.HTTP_PORT}";
+            proxyWebsockets = true;
+          };
+          "= /login" = {
+            return = "302 https://$host/user/login";
+          };
         };
       };
 
