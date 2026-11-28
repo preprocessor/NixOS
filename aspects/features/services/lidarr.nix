@@ -2,7 +2,7 @@
   modules.host.ramiel = {
     services.lidarr = {
       enable = true;
-      user = "wyspr";
+      openFirewall = false;
 
       settings = {
 
