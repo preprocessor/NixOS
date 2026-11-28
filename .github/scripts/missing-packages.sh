@@ -3,6 +3,11 @@ set -euo pipefail
 
 CACHE_URL="${CACHE_URL:-https://cache.wyspr.xyz/main}"
 
+if [ "$CACHE_URL" = "https://cache.wyspr.xyz" ]; then
+  CACHE_URL="https://cache.wyspr.xyz/main"
+fi
+echo "Using cache: $CACHE_URL" >&2
+
 PACKAGES_OUT=$(nix run .#list-remote-packages)
 if [ -z "$PACKAGES_OUT" ]; then
   echo "[]"
