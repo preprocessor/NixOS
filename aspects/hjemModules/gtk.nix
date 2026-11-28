@@ -87,7 +87,7 @@
                   done
                 fi
 
-                cp "$NEW_STATE" "$OLD_STATE"
+                install -m 0644 "$NEW_STATE" "$OLD_STATE"
               '';
           };
 

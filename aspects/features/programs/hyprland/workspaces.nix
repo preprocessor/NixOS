@@ -57,7 +57,8 @@
             end,
           }
 
-          workspace_action[selector]()
+          local action = workspace_action[selector]
+          if action then action() end
         end
 
         local any_workspace_active = function(ws)

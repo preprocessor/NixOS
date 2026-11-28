@@ -119,6 +119,7 @@
               { files, ... }:
               {
                 package = pkgs.mpv;
+                binName = "mpvi";
                 env.MPV_HOME = files.mpv.dir;
                 files = {
                   mpv = {
@@ -194,7 +195,7 @@
 
           my.xdg.desktopEntries."mpvi" = {
             name = "MPV Image Viewer";
-            exec = "${cfgi.package}/bin/mpv %U";
+            exec = "${cfgi.package}/bin/mpvi %U";
             noDisplay = true;
             icon = "mpv";
             mimeType = [
