@@ -1,14 +1,16 @@
 {
   modules.core =
-    { constants, ... }:
+    { constants, config, ... }:
     let
       inherit (constants) username;
     in
     {
+      users.mutableUsers = false;
+
       users.users.${username} = {
         description = username;
         isNormalUser = true;
-        initialPassword = "password"; # for VMs
+        hashedPasswordFile = config.sops.secrets.user_password.path;
         extraGroups = [
           "networkmanager"
           "wheel"

@@ -29,12 +29,16 @@
         email1.owner = constants.username;
         github_access_token.owner = constants.username;
         nix_extra_options.owner = constants.username;
+        user_password.neededForUsers = true;
       };
     };
 
     host.xyz = {
       sops.defaultSopsFile = rootPath + /.secrets/xyz.yaml;
-      sops.secrets.attic_rs256_secret = { };
+      sops.secrets = {
+        attic_rs256_secret = { };
+        user_password.neededForUsers = true;
+      };
     };
   };
 }
