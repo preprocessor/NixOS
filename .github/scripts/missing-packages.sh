@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-CACHE_URL="${CACHE_URL:-https://cache.wyspr.xyz}"
+CACHE_URL="${CACHE_URL:-https://cache.wyspr.xyz/main}"
 
 PACKAGES_OUT=$(nix run .#list-remote-packages)
 if [ -z "$PACKAGES_OUT" ]; then
@@ -15,7 +15,8 @@ MISSING=()
 for pkg in "${PACKAGES[@]}"; do
   if ! OUTPUTS_JSON=$(nix eval --json ".#packages.x86_64-linux.$pkg.outputs" 2>/dev/null); then
     echo "::error::Evaluation failed for package: $pkg" >&2
-    exit 1
+    MISSING+=("$pkg")
+    continue
   fi
 
   OUTPUTS_OUT=$(jq -r '.[]' <<<"$OUTPUTS_JSON")
@@ -24,9 +25,10 @@ for pkg in "${PACKAGES[@]}"; do
   for output in "${OUTPUTS[@]}"; do
     if ! STORE_PATH=$(nix eval --raw ".#packages.x86_64-linux.$pkg.$output.outPath" 2>/dev/null); then
       echo "::error::Evaluation failed for output '$output' of package: $pkg" >&2
-      exit 1
+      MISSING+=("$pkg")
+      continue 2
     fi
-    if ! nix path-info --store "$CACHE_URL" -r "$STORE_PATH" >/dev/null 2>&1; then
+    if ! nix path-info --store "$CACHE_URL" "$STORE_PATH" >/dev/null 2>&1; then
       MISSING+=("$pkg")
       break
     fi
