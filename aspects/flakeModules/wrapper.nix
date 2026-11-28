@@ -137,6 +137,11 @@ let
 
             mainBin = lib.escapeShellArg binName;
 
+            # Name of the binary inside the source package before wrapping. When binName
+            # renames it, the original name is removed below so it cannot shadow another
+            # package's binary of the same name in a composed profile.
+            upstreamMain = package.meta.mainProgram or (lib.getName package);
+
             # Each of the prime (') variables above are the correctly processed values for use with makeWrapper
 
             # Files passed as strings that are NOT store paths
@@ -169,6 +174,12 @@ let
               # Link the main package and any additional packages.
               ${[ package ] ++ linkedPackages |> catmap (pkg: "lndir -silent ${pkg} $out")}
 
+              ${lib.optionalString (binName != upstreamMain) ''
+                # binName renames the upstream main program; remove the original
+                # binary so it does not shadow other wrappers in a composed profile.
+                rm -f $out/bin/${lib.escapeShellArg upstreamMain}
+              ''}
+
               # Generate files with passAsFile
               ${
                 stringFiles |> catmap (attrName: { path, ... }: ''install -D "''$${attrName}Path" "$out/${path}"'')
@@ -188,9 +199,7 @@ let
               }
 
               if [ ! -e $out/bin/${mainBin} ]; then
-                makeWrapper ${
-                  lib.getExe' package (package.meta.mainProgram or (lib.getName package))
-                } $out/bin/${mainBin} ${wrapperArgs}
+                makeWrapper ${lib.getExe' package upstreamMain} $out/bin/${mainBin} ${wrapperArgs}
               else
                 wrapProgram $out/bin/${mainBin} ${wrapperArgs}
               fi
