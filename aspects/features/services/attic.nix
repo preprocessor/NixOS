@@ -64,6 +64,10 @@
             add_header Access-Control-Allow-Origin "https://attic.wyspr.xyz" always;
             add_header Access-Control-Allow-Methods "GET, HEAD, OPTIONS" always;
             add_header Access-Control-Allow-Headers "Authorization" always;
+
+            # A location-level add_header resets inheritance, so repeat the
+            # HSTS header from commonHttpConfig here for cache.wyspr.xyz.
+            add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
             if ($request_method = OPTIONS) {
               return 204;
             }

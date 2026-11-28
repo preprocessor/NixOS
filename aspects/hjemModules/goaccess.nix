@@ -34,7 +34,7 @@
           --real-time-html
           --addr=127.0.0.1
           --port=${toString cfg.port}
-          --ws-url=wss://${cfg.domain}:443/ws
+          --ws-url=wss://${cfg.domain}:${toString cfg.tunnelPort}/ws
           --origin=https://${cfg.domain}
           --output=${dataDir}/index.html
           --db-path=${dataDir}/db
@@ -79,6 +79,16 @@
           type = lib.types.port;
           default = 7890;
           description = "Local port for the GoAccess WebSocket server.";
+        };
+
+        tunnelPort = lib.mkOption {
+          type = lib.types.port;
+          default = 8443;
+          description = ''
+            Port on which the client's SSH tunnel exposes the dashboard, used
+            to build the real-time WebSocket URL. Must match the `LocalForward`
+            in the client's SSH config (e.g. "8443 127.0.0.1:443").
+          '';
         };
 
         logFile = lib.mkOption {
@@ -153,8 +163,9 @@
           forceSSL = true;
           root = dataDir;
 
-          # Reachable through the SSH tunnel only: the tunnel lands on
-          # 127.0.0.1, while public requests to the same vhost are denied.
+          # Reachable through the SSH tunnel only (local 8443 forwards to
+          # 127.0.0.1:443 here): the tunnel lands on 127.0.0.1, while public
+          # requests to the same vhost are denied.
           locations."/" = {
             tryFiles = "$uri $uri/ =404";
             extraConfig = ''
