@@ -423,7 +423,6 @@ in
                     in
                     lib.optionalString (updatedPatchInputs != [ ]) /* bash */ ''
                       tack patch update ${lib.join " " updatedPatchInputs}
-                      git add "''${TACK_DIR:-.tack}/patches"
                     ''
                   }
 

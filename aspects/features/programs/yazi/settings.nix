@@ -1,5 +1,5 @@
 {
-  modules.core =
+  modules.features.yazi =
     {
       pkgs,
       lib,

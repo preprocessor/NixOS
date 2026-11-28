@@ -20,25 +20,6 @@
       users.users.${constants.username}.openssh.authorizedKeys.keys = [
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB090gyVUFUA85M9cAjah1Me0juj+ZvfKjr8WZqrSAjm"
       ];
-
-      security.sudo = {
-        enable = true;
-        extraRules = [
-          {
-            users = [ constants.username ];
-            commands = [
-              {
-                command = "${pkgs.systemd}/bin/systemctl reboot";
-                options = [ "NOPASSWD" ];
-              }
-              {
-                command = "${pkgs.systemd}/bin/reboot";
-                options = [ "NOPASSWD" ];
-              }
-            ];
-          }
-        ];
-      };
     };
 
   modules.host.ramiel = {

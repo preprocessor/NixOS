@@ -1,6 +1,6 @@
 {
   tack.inputs.attic-ui = {
-    url = "gh:kleinbem-dev/attic-ui";
+    url = "xyz:attic-ui";
     group = "nix";
   };
 

@@ -6,11 +6,13 @@
     scheme = "amber";
     hardware = "desktop-pc";
     modules = with config.modules.features; [
+      sudolessReboot
       bluetooth
       printing
       desktop
       gaming
       neovim
+      yazi
       comms
       rocm
     ];

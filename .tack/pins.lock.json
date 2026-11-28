@@ -1,6 +1,6 @@
 {
   "$declared": {
-    "attic-ui": "github:kleinbem-dev/attic-ui",
+    "attic-ui": "git+https://git.wyspr.xyz/preprocessor/attic-ui",
     "bat-syntax-justfile": "github:nk9/just_sublime",
     "cade": "github:manic-systems/cade",
     "chicago-font": "github:nikdog/chicago-font",
@@ -11,7 +11,7 @@
     "equicord": "github:Equicord/Equicord",
     "extra-metadata": "github:boydaihungst/file-extra-metadata.yazi",
     "fish-completion-sync": "github:iynaix/fish-completion-sync",
-    "forgejo-terminal-theme": "git+https://codeberg.org/ivanhercaz/forgejo-terminal-theme.git",
+    "forgejo-theme": "git+https://git.wyspr.xyz/preprocessor/forgejo-theme",
     "fragment-mono": "github:dtinth/fragment-mono-weights",
     "gist-nvim": "github:rawnly/gist.nvim",
     "helium": "github:amaanq/helium-flake",
@@ -47,13 +47,12 @@
     "yaziline": "github:llanosrocas/yaziline.yazi"
   },
   "attic-ui": {
-    "type": "github",
-    "owner": "kleinbem-dev",
-    "repo": "attic-ui",
-    "rev": "5faf21dbb375e01d6ec2611cc6aa12ddcdc2ba5e",
-    "narHash": "sha256-W/i6QAxqYPrunDNwSZyWB6mYJJcyTHt5RUpoOsMiHfs=",
-    "lastModified": 1795320903,
-    "public": true
+    "type": "git",
+    "url": "https://git.wyspr.xyz/preprocessor/attic-ui",
+    "ref": "HEAD",
+    "rev": "076eda5284cfca6e7ccaebe489f4de5dd18972d5",
+    "narHash": "sha256-uP0f7CCVAoos4fR/4buTn/ehQO99fKeYVm4d4OE57IU=",
+    "lastModified": 1795840393
   },
   "bat-syntax-justfile": {
     "type": "github",
@@ -153,13 +152,13 @@
     "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
     "lastModified": 1731533236
   },
-  "forgejo-terminal-theme": {
+  "forgejo-theme": {
     "type": "git",
-    "url": "https://codeberg.org/ivanhercaz/forgejo-terminal-theme.git",
+    "url": "https://git.wyspr.xyz/preprocessor/forgejo-theme",
     "ref": "HEAD",
-    "rev": "f32dab9f462eaa4fa81281b51495a8498a1822be",
-    "narHash": "sha256-M9aGXmlngj6QcXSy3O4Jxz20b6PTv6PSENoBlMwqPJE=",
-    "lastModified": 1783819597
+    "rev": "6eca94bf2df8bd291b257d92f58b986e101abc21",
+    "narHash": "sha256-TOSS5GIEthQZcrMtGB+fxj2YZSB7PTCwjEOV/IxnGSU=",
+    "lastModified": 1795833130
   },
   "fragment-mono": {
     "type": "github",

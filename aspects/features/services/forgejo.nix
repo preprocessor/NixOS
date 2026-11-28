@@ -1,11 +1,11 @@
 {
-  tack.inputs.forgejo-terminal-theme = {
-    url = "git+https://codeberg.org/ivanhercaz/forgejo-terminal-theme.git";
+  tack.shorturls.xyz = "git+https://git.wyspr.xyz/preprocessor/{path}";
+
+  tack.inputs.forgejo-theme = {
+    url = "xyz:forgejo-theme";
     type = "fetch";
     frozen = true;
   };
-
-  tack.shorturls.xyz = "git+https://git.wyspr.xyz/preprocessor/{path}";
 
   modules.host.xyz =
     {
@@ -27,8 +27,8 @@
         database.type = "sqlite3";
         settings = {
           ui = {
-            DEFAULT_THEME = "terminal";
-            THEMES = "forgejo-auto, forgejo-light, forgejo-dark, terminal";
+            DEFAULT_THEME = "amber";
+            THEMES = "forgejo-auto, forgejo-light, forgejo-dark, amber";
           };
           time.DEFAULT_UI_LOCATION = config.time.timeZone;
           server = {
@@ -97,11 +97,11 @@
 
           files = [
             {
-              src = "${inputs.forgejo-terminal-theme}/theme-terminal.css";
-              dest = "${cfg.customDir}/public/assets/css/theme-terminal.css";
+              src = "${inputs.forgejo-theme}/theme-amber.css";
+              dest = "${cfg.customDir}/public/assets/css/theme-amber.css";
             }
             {
-              src = "${inputs.forgejo-terminal-theme}/footer.tmpl";
+              src = "${inputs.forgejo-theme}/footer.tmpl";
               dest = "${cfg.customDir}/templates/custom/footer.tmpl";
             }
             {

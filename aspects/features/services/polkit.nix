@@ -1,24 +1,4 @@
 {
-  modules.core =
-    { config, lib, ... }:
-    lib.mkIf config.security.polkit.enable {
-      security.polkit.extraConfig = ''
-        polkit.addRule(function (action, subject) {
-          if (
-            subject.isInGroup("wheel") &&
-            [
-              "org.freedesktop.login1.reboot",
-              "org.freedesktop.login1.reboot-multiple-sessions",
-              "org.freedesktop.login1.power-off",
-              "org.freedesktop.login1.power-off-multiple-sessions",
-            ].indexOf(action.id) !== -1
-          ) {
-            return polkit.Result.YES;
-          }
-        });
-      '';
-    };
-
   modules.features.desktop = { pkgs, ... }: {
     security.polkit.enable = true;
 

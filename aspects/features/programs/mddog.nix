@@ -19,7 +19,7 @@
     });
   };
 
-  modules.core =
+  modules.features.desktop =
     {
       self',
       pkgs,

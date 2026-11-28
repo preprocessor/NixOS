@@ -14,7 +14,7 @@ nixpkgs = "github:NixOS/nixpkgs/nixpkgs-{path}"
 xyz = "git+https://git.wyspr.xyz/preprocessor/{path}"
 
 [inputs.attic-ui]
-url = "gh:kleinbem-dev/attic-ui"
+url = "xyz:attic-ui"
 group = "nix"
 
 [inputs.bat-syntax-justfile]
@@ -65,8 +65,8 @@ url = "gh:iynaix/fish-completion-sync"
 group = "tui"
 type = "fetch"
 
-[inputs.forgejo-terminal-theme]
-url = "git+https://codeberg.org/ivanhercaz/forgejo-terminal-theme.git"
+[inputs.forgejo-theme]
+url = "xyz:forgejo-theme"
 frozen = true
 type = "fetch"
 

@@ -16,14 +16,12 @@
   };
 
   modules.host.xyz = {
-    networking = {
+    networking.networkmanager.enable = false;
+    networking.useDHCP = false;
+    networking.defaultGateway = "147.93.176.1";
+    networking.interfaces."eth0" = {
       useDHCP = false;
-
-      defaultGateway = "147.93.176.1";
-
-      interfaces."eth0".useDHCP = false;
-
-      interfaces."eth0".ipv4.addresses = [
+      ipv4.addresses = [
         {
           address = "147.93.189.239";
           prefixLength = 20;

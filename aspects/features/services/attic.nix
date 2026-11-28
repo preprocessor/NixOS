@@ -24,11 +24,6 @@
               endpoint = "https://cache.wyspr.xyz";
               cacheName = "main";
             }
-            {
-              label = "cache.nixos.org";
-              endpoint = "https://cache.nixos.org";
-              cacheName = "";
-            }
           ];
         };
       };

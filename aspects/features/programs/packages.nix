@@ -36,7 +36,6 @@
         with pkgs;
         [
           uutils-coreutils-noprefix
-          diffoscopeMinimal
           trash-cli
           ripgrep
           chafa
