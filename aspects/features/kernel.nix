@@ -1,10 +1,11 @@
 {
   modules = {
-    core = { pkgs, ... }: {
+    host.ramiel = { pkgs, ... }: {
       boot.kernelPackages = pkgs.linuxPackages_latest;
     };
 
-    host.xyz = { modulesPath, ... }: {
+    host.xyz = { pkgs, modulesPath, ... }: {
+      boot.kernelPackages = pkgs.linuxPackages;
       imports = [ (modulesPath + "/profiles/qemu-guest.nix") ];
       boot.initrd.availableKernelModules = [
         "ata_piix"
@@ -13,7 +14,6 @@
         "virtio_scsi"
         "sd_mod"
       ];
-      boot.kernelModules = [ "kvm-intel" ];
     };
 
     features.desktop =
