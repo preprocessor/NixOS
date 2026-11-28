@@ -1,5 +1,5 @@
 {
-  modules.core = 
+  modules.core =
     {
       wrapPackage,
       config,
