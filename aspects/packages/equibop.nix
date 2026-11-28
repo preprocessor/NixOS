@@ -14,7 +14,7 @@
       ...
     }:
     {
-      packages.equicord = pkgs.equicord.overrideAttrs (
+      remotePackages.equicord = pkgs.equicord.overrideAttrs (
         finalAttrs: prevAttrs: {
           src = inputs.equicord;
           version = meta.equicord.rev;
@@ -54,7 +54,7 @@
         }
       );
 
-      packages.equibop = pkgs.equibop.overrideAttrs (prevAttrs: {
+      remotePackages.equibop = pkgs.equibop.overrideAttrs (prevAttrs: {
         postPatch = (prevAttrs.postPatch or "") + ''
           substituteInPlace src/main/vencordDir.ts \
             --replace-fail ': join(SESSION_DATA_DIR, "equicord.asar");' ': "${self'.packages.equicord}/equibop";'

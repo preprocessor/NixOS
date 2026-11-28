@@ -1,6 +1,6 @@
 {
   perSystem = { pkgs, ... }: {
-    packages.toilet = pkgs.symlinkJoin {
+    remotePackages.toilet = pkgs.symlinkJoin {
       name = "toilet";
       nativeBuildInputs = [ pkgs.makeWrapper ];
       postBuild = ''

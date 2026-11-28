@@ -149,7 +149,7 @@ let
             catmap =
               f: x: (if lib.isAttrs x then lib.concatMapAttrsStringSep else lib.concatMapStringsSep) "\n" f x;
           in
-          pkgs.runCommandLocal "${package.name}-wrapper"
+          pkgs.runCommand "${package.name}-wrapper"
             (
               {
                 passAsFile = lib.attrNames stringFiles;

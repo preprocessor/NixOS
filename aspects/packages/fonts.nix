@@ -58,8 +58,6 @@
         name: pkgName: src:
         pkgs.stdenvNoCC.mkDerivation {
           inherit name src;
-          allowSubstitutes = false;
-          preferLocalBuild = true;
 
           unpackPhase = /* bash */ ''
             runHook preUnpack
@@ -82,8 +80,6 @@
       mkFont =
         pname: src: buildCommand:
         pkgs.stdenvNoCC.mkDerivation {
-          allowSubstitutes = false;
-          preferLocalBuild = true;
           inherit pname src buildCommand;
           version = "0.1";
 
@@ -129,8 +125,6 @@
 
         # https://int10h.org/oldschool-pc-fonts/fontlist/
         oldschool-pc-fonts = pkgs.stdenvNoCC.mkDerivation (finalAttrs: {
-          allowSubstitutes = false;
-          preferLocalBuild = true;
           pname = "oldschool-pc-fonts";
           src = pkgs.fetchzip {
             url = "https://int10h.org/oldschool-pc-fonts/download/oldschool_pc_font_pack_v2.2_linux.zip";
