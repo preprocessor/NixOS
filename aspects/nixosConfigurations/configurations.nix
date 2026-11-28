@@ -40,7 +40,9 @@ let
           (cfg.hardware.${hostConfig.hardware}
             or (throw "Configuration failed: unknown hardware profile '${hostConfig.hardware}' for host '${hostName}'. Available profiles: ${lib.concatStringsSep ", " (lib.attrNames cfg.hardware)}")
           )
-          (cfg.host.${hostName} or { })
+          (cfg.host.${hostName}
+            or (throw "Configuration failed: no modules.host.${hostName} block defined for host '${hostName}'. Available host blocks: ${lib.concatStringsSep ", " (lib.attrNames cfg.host)}")
+          )
           {
             config = {
               networking.hostName = lib.mkDefault hostName;
