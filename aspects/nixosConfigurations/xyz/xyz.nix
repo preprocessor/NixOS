@@ -5,6 +5,7 @@
     scheme = "amber";
     hardware = "xyz-vps";
     modules = with config.modules.features; [
+      server
       sudolessReboot
       noman
     ];
