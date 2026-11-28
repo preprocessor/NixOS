@@ -54,6 +54,7 @@ jobs:
             .tack/pins.lock.json
             .tack/pins.toml
           if-no-files-found: error
+          include-hidden-files: true
   commit:
     needs: update
     if: needs.update.outputs.changed == 'true'
@@ -75,6 +76,8 @@ jobs:
             experimental-features = pipe-operators
       - name: Materialize tack patches
         run: nix run .#packages.x86_64-linux.tack -- materialize
+      - name: Stage materialized patches
+        run: git add -A .tack
       - name: Evaluate hosts
         run: |
           nix eval --raw .#nixosConfigurations.ramiel.config.system.build.toplevel.drvPath > /dev/null
