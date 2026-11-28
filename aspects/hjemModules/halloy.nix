@@ -41,7 +41,7 @@
                   file = wlib.toml "halloy-config" (
                     cfg.settings
                     // {
-                      settings.theme = "theme";
+                      theme = "theme";
                     }
                   );
                 };
