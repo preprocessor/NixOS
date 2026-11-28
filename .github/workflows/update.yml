@@ -34,7 +34,7 @@ jobs:
       - name: Diff
         id: diff
         run: |
-          if git diff --quiet .tack/; then
+          if [ -z "$(git status --porcelain .tack)" ]; then
             echo "Nothing ever happens."
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
