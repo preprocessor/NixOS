@@ -38,9 +38,12 @@
               files = {
                 config = {
                   path = "halloy/config.toml";
-                  file = wlib.toml "halloy-config" cfg.settings // {
-                    settings.theme = "theme";
-                  };
+                  file = wlib.toml "halloy-config" (
+                    cfg.settings
+                    // {
+                      settings.theme = "theme";
+                    }
+                  );
                 };
                 theme = {
                   path = "halloy/themes/theme.toml";

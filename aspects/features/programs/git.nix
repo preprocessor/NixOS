@@ -1,6 +1,10 @@
 {
   modules.core = { pkgs, ... }: {
-    hj.packages = [ pkgs.gh ];
+    hj.packages = [
+      pkgs.gh
+      pkgs.hunk
+      pkgs.diffnav
+    ];
 
     programs.git = {
       enable = true;
@@ -26,11 +30,9 @@
         };
         user.name = "preprocessor";
         user.email = "5649544+preprocessor@users.noreply.github.com";
-        interactive.diffFilter = "nvim";
         init.defaultBranch = "main";
         advice.objectNameWarning = false;
         pull.rebase = true;
-        safe.directory = "/tmp";
       };
     };
   };

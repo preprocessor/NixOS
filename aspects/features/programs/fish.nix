@@ -10,9 +10,12 @@
       constants,
       inputs,
       config,
+      pkgs,
       ...
     }:
     {
+      hj.packages = [ pkgs.smem ];
+
       programs.fish = {
         enable = true;
         extraCompletionPackages = config.hj.packages;
@@ -67,7 +70,7 @@
 
           mem.body = ''
             echo "   PID Command                        PSS"
-            , smem -c "pid command pss" -nkP $argv[1] | tail -n+3
+            smem -c "pid command pss" -nkP $argv[1] | tail -n+3
           '';
 
           starship_transient_prompt_func.body = ''printf " \e[94m  \e[0m"'';
