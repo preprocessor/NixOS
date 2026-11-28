@@ -1,9 +1,9 @@
 {
   modules.host.xyz =
-    { config, ... }:
+    { config, constants, ... }:
     let
       cfg = config.services.memos;
-      domain = "notes.wyspr.xyz";
+      domain = "notes.${constants.domain}";
     in
     {
       services.memos = {

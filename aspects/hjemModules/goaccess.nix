@@ -2,6 +2,7 @@
   modules.core =
     {
       config,
+      constants,
       pkgs,
       lib,
       ...
@@ -71,7 +72,7 @@
 
         domain = lib.mkOption {
           type = lib.types.str;
-          default = "stats.wyspr.xyz";
+          default = "stats.${constants.domain}";
           description = "Domain of the nginx virtual host serving the dashboard.";
         };
 

@@ -1,6 +1,6 @@
 {
   modules.features.nixvim =
-    { pkgs, ... }:
+    { constants, pkgs, ... }:
     {
       extraPackages = [ pkgs.nixfmt-rs ];
 
@@ -11,9 +11,9 @@
           nixpkgs.expr = "import <nixpkgs> { }";
           formatting.command = [ "nixfmt" ];
           options = {
-            nixos.expr = ''(builtins.getFlake ("git+file://" + toString /home/wyspr/Configuration/NixOS/)).nixosConfigurations.ramiel.options'';
-            # hjem.expr = "(builtins.getFlake (builtins.toString /home/wyspr/Configuration/NixOS/)).nixosConfigurations.ramiel.options.hjem.users.type.getSubOptions []";
-            # wrappers. expr = "(builtins.getFlake ("git+file://" + toString /home/wyspr/Configuration/NixOS/)).nixosConfigurations.ramiel.config.wrappers";
+            nixos.expr = ''(builtins.getFlake ("git+file://" + toString ${constants.cfgdir}/)).nixosConfigurations.ramiel.options'';
+            # hjem.expr = "(builtins.getFlake (builtins.toString ${constants.cfgdir}/)).nixosConfigurations.ramiel.options.hjem.users.type.getSubOptions []";
+            # wrappers. expr = "(builtins.getFlake ("git+file://" + toString ${constants.cfgdir}/)).nixosConfigurations.ramiel.config.wrappers";
           };
         };
       };

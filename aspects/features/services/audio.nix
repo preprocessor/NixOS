@@ -78,18 +78,6 @@
         type = "-";
         value = "unlimited";
       }
-      {
-        domain = "mmanzanares";
-        item = "rtprio";
-        type = "-";
-        value = "95";
-      }
-      {
-        domain = "mmanzanares";
-        item = "memlock";
-        type = "-";
-        value = "unlimited";
-      }
     ];
   };
 }

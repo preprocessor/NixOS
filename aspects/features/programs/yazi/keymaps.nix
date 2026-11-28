@@ -4,7 +4,7 @@
     {
       my.yazi.keymap = {
         mgr.prepend_keymap = with config.utils; [
-          (yaziKeymap [ "g" "m" ] "cd /run/media/wyspr/" "Go to Media")
+          (yaziKeymap [ "g" "m" ] "cd /run/media/${constants.username}/" "Go to Media")
           (yaziKeymap [ "g" "r" ] ''shell -- ya emit cd "$(git rev-parse --show-toplevel)"'' "Go to git root")
           (yaziKeymap [ "g" "n" ] "cd ${constants.cfgdir}" "Go to NixOS Configuration")
           (yaziKeymap [

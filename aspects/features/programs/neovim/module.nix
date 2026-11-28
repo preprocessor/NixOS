@@ -11,6 +11,7 @@ top: {
       scheme,
       pkgs,
       lib,
+      constants,
       ...
     }:
     let
@@ -153,7 +154,12 @@ top: {
             let
               nixvim = inputs.nixvim.lib.evalNixvim {
                 extraSpecialArgs = {
-                  inherit scheme inputs pkgs;
+                  inherit
+                    scheme
+                    inputs
+                    pkgs
+                    constants
+                    ;
 
                   dependencies = lib.genAttrs [ "yazi" "lazygit" ] (pkg: {
                     package = config.my.${pkg}.package;

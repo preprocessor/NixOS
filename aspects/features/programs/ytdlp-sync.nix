@@ -1,5 +1,5 @@
 {
-  modules.host.ramiel = { pkgs, ... }: {
+  modules.host.ramiel = { pkgs, constants, ... }: {
     hj.packages =
       let
         yt-dlp-sync = pkgs.writers.writePython3Bin "yt-dlp-sync" { flakeIgnore = [ "E501" ]; } /* python */ ''
@@ -55,7 +55,7 @@
                   "--quiet",
                   "--no-warnings",
                   "--no-write-thumbnail",
-                  "--cookies", "/home/wyspr/Documents/www.youtube.com_cookies.txt",
+                  "--cookies", "${constants.homedir}/Documents/www.youtube.com_cookies.txt",
                   # only prints for newly downloaded files (after move to final location)
                   "--print", "after_move:Downloaded: %(title)s",
                   "-o", str(output_dir / "%(title)s.%(ext)s"),
