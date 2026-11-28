@@ -9,7 +9,7 @@
     # No journalmatch — forces file-based reading from the access log.
     environment.etc."fail2ban/filter.d/nginx-deny-gtm.conf".text = ''
       [Definition]
-      failregex = ^<HOST> - \[.*?\] "[^"]*" 444 \d+
+      failregex = ^<HOST> \S+ \S+ \[[^\]]*\] "[^"]*" 444 \d+
       ignoreregex =
       datepattern = ^[^\[]*\[({DATE})
     '';

@@ -12,7 +12,6 @@
       # to HTTPS. Merged with the log_format/access_log block in the GoAccess
       # module (commonHttpConfig is a list of lines).
       commonHttpConfig = ''
-        server_tokens off;
         add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
       '';
 

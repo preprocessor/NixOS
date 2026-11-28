@@ -57,6 +57,13 @@
       services.nginx.virtualHosts.${cfg.settings.server.DOMAIN} = {
         enableACME = true;
         forceSSL = true;
+
+        # Git-over-HTTPS pushes exceed the global 1m request-body cap; lift it
+        # for this vhost only (pack uploads can be large).
+        extraConfig = ''
+          client_max_body_size 512m;
+        '';
+
         locations = {
           "/" = {
             proxyPass = "http://${cfg.settings.server.HTTP_ADDR}:${toString cfg.settings.server.HTTP_PORT}";

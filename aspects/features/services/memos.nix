@@ -43,6 +43,13 @@
       services.nginx.virtualHosts.${domain} = {
         enableACME = true;
         forceSSL = true;
+
+        # Attachment uploads exceed the global 1m request-body cap; lift it
+        # for this vhost only.
+        extraConfig = ''
+          client_max_body_size 64m;
+        '';
+
         locations."/" = {
           proxyPass = "http://${cfg.settings.MEMOS_ADDR}:${cfg.settings.MEMOS_PORT}";
           proxyWebsockets = true;
