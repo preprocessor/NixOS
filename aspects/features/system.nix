@@ -8,7 +8,7 @@
     nixpkgs.config.rocmSupport = true;
   };
 
-  modules.core = { constants, ... }: {
+  modules.core = { constants, lib, ... }: {
     system.stateVersion = constants.stateVersion;
 
     nixpkgs.config.allowUnfree = true;
@@ -19,7 +19,7 @@
       auto-optimise-store = true;
       allow-import-from-derivation = false;
 
-      trusted-users = [
+      trusted-users = lib.mkForce [
         "root"
         "@wheel"
       ];

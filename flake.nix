@@ -119,7 +119,7 @@
             |> lib.mapAttrs (
               inputName: projectedAttrs:
               let
-                inherit (projectedAttrs) packages;
+                packages = projectedAttrs.packages or { };
                 # 1. Try packages.default first
                 # 2. Try a package literally named after the input itself (an input called foo exposing packages.foo)
                 # 3. fall back to {} so the merge below is a no-op, resulting in the input's packages set.
