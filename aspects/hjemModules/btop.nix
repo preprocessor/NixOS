@@ -16,7 +16,7 @@
         hj.packages = [ cfg.package ];
 
         my.xdg.desktopTuiEntries."btop" = {
-          package = cfg.package;
+          inherit (cfg) package;
           width = 2100;
           height = 1200;
         };

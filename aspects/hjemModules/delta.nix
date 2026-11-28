@@ -13,7 +13,7 @@
     in
     {
       config = lib.mkMerge [
-        (lib.mkIf (cfg.enable) {
+        (lib.mkIf cfg.enable {
           hj.packages = [ cfg.package ];
           programs.git.config.delta = cfg.settings;
         })

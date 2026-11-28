@@ -128,7 +128,7 @@
           }
           (
             let
-              windowrules = cfg.windowrules;
+              inherit (cfg) windowrules;
 
               generateRules =
                 indent:
@@ -154,7 +154,7 @@
                   indent + "${name} = ${value'},"
                 );
             in
-            (lib.mkIf (windowrules != { }) {
+            lib.mkIf (windowrules != { }) {
               my.hyprland.lua.files =
                 windowrules
                 |> lib.mapAttrs' (
@@ -179,7 +179,7 @@
                       );
                   }
                 );
-            })
+            }
           )
           (
             let
@@ -199,7 +199,7 @@
                 ''hl.bind("${name}", ${value'})'';
 
             in
-            (lib.mkIf (binds != { }) {
+            lib.mkIf (binds != { }) {
               my.hyprland.lua.files =
                 binds
                 |> lib.mapAttrs' (
@@ -208,7 +208,7 @@
                     value.content = binds |> lib.mapAttrsToList mkBind |> lib.concatLines;
                   }
                 );
-            })
+            }
 
           )
           {

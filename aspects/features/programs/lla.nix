@@ -71,36 +71,39 @@
         };
 
         # Formatter-specific configurations
-        formatters.tree.max_lines = 20000;
-        # Grid formatter configuration
-        formatters.grid = {
-          # Whether to ignore terminal width by default
-          # When true, grid view will use max_width instead of terminal width
-          # Default: false
-          ignore_width = false;
-          max_width = 200;
-        };
+        formatters = {
+          tree.max_lines = 20000;
 
-        # Long formatter configuration
-        formatters.long = {
-          hide_group = false;
-          relative_dates = true;
-          columns = [
-            "permissions"
+          # Grid formatter configuration
+          grid = {
+            # Whether to ignore terminal width by default
+            # When true, grid view will use max_width instead of terminal width
+            # Default: false
+            ignore_width = false;
+            max_width = 200;
+          };
+
+          # Long formatter configuration
+          long = {
+            hide_group = false;
+            relative_dates = true;
+            columns = [
+              "permissions"
+              "size"
+              "modified"
+              "user"
+              "group"
+              "name"
+            ];
+          };
+
+          table.columns = [
+            "name"
             "size"
             "modified"
-            "user"
-            "group"
-            "name"
+            "permissions"
           ];
         };
-
-        formatters.table.columns = [
-          "name"
-          "size"
-          "modified"
-          "permissions"
-        ];
 
         listers.recursive.max_entries = 20000;
 

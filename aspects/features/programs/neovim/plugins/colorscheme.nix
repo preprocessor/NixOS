@@ -64,11 +64,11 @@
             pink = scheme.magenta;
             mauve = scheme.magenta;
 
-            red = scheme.red;
+            inherit (scheme) red;
             maroon = scheme.red;
 
             peach = scheme.bright-yellow;
-            yellow = scheme.yellow;
+            inherit (scheme) yellow;
 
             green = scheme.bright-green;
             teal = scheme.green;

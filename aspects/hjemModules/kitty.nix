@@ -37,48 +37,50 @@
           |> map (mime: lib.nameValuePair mime [ "kitty.desktop" ])
           |> lib.listToAttrs;
 
-        my.hyprland.startup =
-          let
-            cfg = config.my.kitty;
-          in
-          [
-            ''hl.exec_cmd("${lib.getExe cfg.package}", { workspace = "2 silent" })''
-            ''hl.exec_cmd("${lib.getExe cfg.package}", { workspace = "2 silent" })''
-          ];
+        my.hyprland = {
+          startup =
+            let
+              cfg = config.my.kitty;
+            in
+            [
+              ''hl.exec_cmd("${lib.getExe cfg.package}", { workspace = "2 silent" })''
+              ''hl.exec_cmd("${lib.getExe cfg.package}", { workspace = "2 silent" })''
+            ];
 
-        my.hyprland.lua.files."keybinds.kitty".content = /* lua */ ''
-          local kitty_cwd = function(exec, exec_ops)
-            local win = hl.get_active_window()
-            if not win or win.class ~= "kitty" then
-              hl.dispatch(hl.dsp.exec_raw(exec), exec_ops)
-              return
+          lua.files."keybinds.kitty".content = /* lua */ ''
+            local kitty_cwd = function(exec, exec_ops)
+              local win = hl.get_active_window()
+              if not win or win.class ~= "kitty" then
+                hl.dispatch(hl.dsp.exec_raw(exec), exec_ops)
+                return
+              end
+              -- Hyprland has no KITTY_LISTEN_ON variable; pass the socket explicitly.
+              hl.dispatch(hl.dsp.exec_raw(
+                "kitty @ --to ${cfg.settings.listen_on}-" .. win.pid ..
+                " launch --type=os-window --cwd=current --source-window=state:focused || kitty -1"
+              ))
             end
-            -- Hyprland has no KITTY_LISTEN_ON variable; pass the socket explicitly.
-            hl.dispatch(hl.dsp.exec_raw(
-              "kitty @ --to ${cfg.settings.listen_on}-" .. win.pid ..
-              " launch --type=os-window --cwd=current --source-window=state:focused || kitty -1"
-            ))
-          end
 
-          hl.bind("SUPER + Return", function()
-            kitty_cwd("kitty -1", { release = true, })
-          end)
+            hl.bind("SUPER + Return", function()
+              kitty_cwd("kitty -1", { release = true, })
+            end)
 
-          hl.bind("SUPER + CTRL + Return", function()
-            kitty_cwd("kitty --class float-kitty", { release = true, center = true })
-          end)
-          -- hl.bind("SUPER + Return", hl.dsp.exec_raw("kitty -1"), { release = true })
-          --
-          -- hl.bind("SUPER + CTRL + Return", hl.dsp.exec_raw("kitty --class float-kitty"), { release = true, center = true })
-        '';
+            hl.bind("SUPER + CTRL + Return", function()
+              kitty_cwd("kitty --class float-kitty", { release = true, center = true })
+            end)
+            -- hl.bind("SUPER + Return", hl.dsp.exec_raw("kitty -1"), { release = true })
+            --
+            -- hl.bind("SUPER + CTRL + Return", hl.dsp.exec_raw("kitty --class float-kitty"), { release = true, center = true })
+          '';
 
-        my.hyprland.windowrules.kitty = [
-          {
-            name = "float-kitty";
-            match.class = "^float-kitty$";
-            rules.float = true;
-          }
-        ];
+          windowrules.kitty = [
+            {
+              name = "float-kitty";
+              match.class = "^float-kitty$";
+              rules.float = true;
+            }
+          ];
+        };
       };
 
       options.my.kitty = {

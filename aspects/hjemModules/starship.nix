@@ -38,10 +38,10 @@
         };
       };
 
-      config = lib.mkIf (cfg.enable) {
+      config = lib.mkIf cfg.enable {
         hj.packages = [ cfg.package ];
 
-        programs.fish.interactiveShellInit = lib.mkIf (cfg.enableFishIntegration) ''
+        programs.fish.interactiveShellInit = lib.mkIf cfg.enableFishIntegration ''
           if test "$TERM" != "dumb"
             ${lib.getExe cfg.package} init fish | source
             enable_transience

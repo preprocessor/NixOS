@@ -3,34 +3,28 @@
 
 CNAMES=(BLACK RED GREEN YELLOW BLUE MAGENTA CYAN WHITE)
 
-RESET="\e[0m"
 F=3 B=4 BF=9 BB=10
 for i in {0..7}; do
-  printf -v  ${CNAMES[$i]}   %b "\e[${F}${i}m"
-  printf -v  ${CNAMES[$i]}BG %b "\e[${B}${i}m"
-  printf -v L${CNAMES[$i]}   %b "\e[${BF}${i}m"
-  printf -v L${CNAMES[$i]}BG %b "\e[${BB}${i}m"
+  printf -v "${CNAMES[$i]}"    %b "\e[${F}${i}m"
+  printf -v "${CNAMES[$i]}BG"  %b "\e[${B}${i}m"
+  printf -v "L${CNAMES[$i]}"   %b "\e[${BF}${i}m"
+  printf -v "L${CNAMES[$i]}BG" %b "\e[${BB}${i}m"
 done
 
 CPU="i9 10900K"
 GPU="RX 6700 XT"
 
-HOST=$(cat /etc/hostname)
+# shellcheck disable=SC2016 # placeholders are expanded by res
 RES=$(res '${width}x${height}' 2>/dev/null)
+# shellcheck disable=SC2016 # placeholders are expanded by mem
 MEM=$(mem '${gb_used}G󰿟${gb_total}G')
 OSVER=$(grep '^VERSION_ID=' /etc/os-release | cut -d'"' -f2)
 KERNEL=$(uname -r | sd 'os-lto' '')
 
-WM=$(wm)
 UPTIME=$(upt)
-TERMINAL=$(echo $TERMINAL)
+# shellcheck disable=SC2116 # collapse/normalize whitespace in TERMINAL
+TERMINAL=$(echo "$TERMINAL")
 SHELL="fish"
-
-USER_INFO_LEN=$((${#HOSTNAME} + ${#USER} + 1))
-
-USER_INFO="${LYELLOW}${USER}${WHITE}@${LCYAN}${HOSTNAME}"
-
-USER_INFO_UNDERLINE=$(printf "%0.s▔" $(seq 1 $USER_INFO_LEN))
 
 HW_INFO=$(gum style \
   --padding "0 1" \

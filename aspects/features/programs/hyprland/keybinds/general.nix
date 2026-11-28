@@ -1,10 +1,6 @@
 {
   modules.features.desktop =
-    {
-      scheme,
-      pkgs,
-      ...
-    }:
+    _:
 
     {
       my.hyprland.lua.files = {

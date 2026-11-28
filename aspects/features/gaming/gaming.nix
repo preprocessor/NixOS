@@ -19,48 +19,53 @@
 
       hardware.amdgpu.overdrive.enable = true;
 
-      boot.kernelModules = [ "ntsync" ];
-      services.udev.packages = [
-        (pkgs.writeTextFile {
-          name = "ntsync-udev-rules";
-          text = ''KERNEL=="ntsync", MODE="0660", TAG+="uaccess"'';
-          destination = "/etc/udev/rules.d/70-ntsync.rules";
-        })
-      ];
+      boot = {
+        kernelModules = [ "ntsync" ];
 
-      boot.kernel.sysctl = {
-        # 20-shed.conf
-        "kernel.sched_cfs_bandwidth_slice_us" = 3000;
-        # 20-net-timeout.conf
-        # This is required due to some games being unable to reuse their TCP ports
-        # if they're killed and restarted quickly - the default timeout is too large.
-        "net.ipv4.tcp_fin_timeout" = 5;
-        # 30-splitlock.conf
-        # Prevents intentional slowdowns in case games experience split locks
-        # This is valid for kernels v6.0+
-        "kernel.split_lock_mitigate" = 0;
-        # 30-vm.conf
-        # USE MAX_INT - MAPCOUNT_ELF_CORE_MARGIN.
+        kernel.sysctl = {
+          # 20-shed.conf
+          "kernel.sched_cfs_bandwidth_slice_us" = 3000;
+          # 20-net-timeout.conf
+          # This is required due to some games being unable to reuse their TCP ports
+          # if they're killed and restarted quickly - the default timeout is too large.
+          "net.ipv4.tcp_fin_timeout" = 5;
+          # 30-splitlock.conf
+          # Prevents intentional slowdowns in case games experience split locks
+          # This is valid for kernels v6.0+
+          "kernel.split_lock_mitigate" = 0;
+          # 30-vm.conf
+          # USE MAX_INT - MAPCOUNT_ELF_CORE_MARGIN.
+        };
+
+        kernelParams = [
+          "pcie_aspm=off" # disables PCIe Active State Power Management (ASPM) across all PCIe links on the system
+          "nowatchdog" # Disables the software watchdog, freeing up a tiny bit of CPU time
+          "nmi_watchdog=0" # Disables the NMI watchdog
+          "split_lock_detect=off" # Prevents the kernel from throttling games that use split locks
+
+          "transparent_hugepage=madvise"
+          "thp_anon=madvise"
+
+          "processor.max_cstate=1" # disallow core to go into deep sleep
+          "idle=nomwait"
+        ];
       };
 
-      boot.kernelParams = [
-        "pcie_aspm=off" # disables PCIe Active State Power Management (ASPM) across all PCIe links on the system
-        "nowatchdog" # Disables the software watchdog, freeing up a tiny bit of CPU time
-        "nmi_watchdog=0" # Disables the NMI watchdog
-        "split_lock_detect=off" # Prevents the kernel from throttling games that use split locks
+      services = {
+        udev.packages = [
+          (pkgs.writeTextFile {
+            name = "ntsync-udev-rules";
+            text = ''KERNEL=="ntsync", MODE="0660", TAG+="uaccess"'';
+            destination = "/etc/udev/rules.d/70-ntsync.rules";
+          })
+        ];
 
-        "transparent_hugepage=madvise"
-        "thp_anon=madvise"
-
-        "processor.max_cstate=1" # disallow core to go into deep sleep
-        "idle=nomwait"
-      ];
-
-      services.lact.enable = true;
-      services.scx-loader = {
-        enable = true;
-        package = pkgs.scx.rustscheds;
-        config.scheduler = lib.mkForce "scx_cake"; # 🎂
+        lact.enable = true;
+        scx-loader = {
+          enable = true;
+          package = pkgs.scx.rustscheds;
+          config.scheduler = lib.mkForce "scx_cake"; # 🎂
+        };
       };
 
       programs.gamemode = {

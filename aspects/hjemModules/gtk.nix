@@ -51,63 +51,65 @@
       '';
     in
     {
-      config = lib.mkIf (cfg.enable) {
-        hj.packages = [
-          cursor.package
-          theme.package
-          icons.package
-        ];
+      config = lib.mkIf cfg.enable {
+        hj = {
+          packages = [
+            cursor.package
+            theme.package
+            icons.package
+          ];
 
-        hj.environment.sessionVariables = {
-          XCURSOR_SIZE = cursor.size;
-          XCURSOR_THEME = cursor.name;
+          environment.sessionVariables = {
+            XCURSOR_SIZE = cursor.size;
+            XCURSOR_THEME = cursor.name;
+          };
+
+          systemd.services.dconf-cleanup = {
+            description = "Cleanup unmanaged dconf keys";
+            wantedBy = [ "graphical-session.target" ];
+            partOf = [ "graphical-session.target" ];
+            serviceConfig.Type = "oneshot";
+            script = # bash
+              ''
+                STATE_DIR="${config.hj.xdg.state.directory}/hjem-dconf"
+                mkdir -p "$STATE_DIR"
+
+                OLD_STATE="$STATE_DIR/keys.json"
+                NEW_STATE="${managedKeysJson}"
+
+                if [[ -f "$OLD_STATE" ]]; then
+                  ${lib.getExe pkgs.jq} -r -n \
+                    --slurpfile old "$OLD_STATE" \
+                    --slurpfile new "$NEW_STATE" \
+                    '($old[] - $new[])[]' | while read -r key; do
+                      echo "Resetting unmanaged dconf key: $key"
+                      ${lib.getExe pkgs.dconf} reset "$key"
+                  done
+                fi
+
+                cp "$NEW_STATE" "$OLD_STATE"
+              '';
+          };
+
+          xdg.data.files = {
+            "icons/${cursor.name}".source = "${cursor.package}/share/icons/${cursor.name}";
+            "icons/default/index.theme".text = default_index_theme;
+          };
+
+          files = {
+            ".icons/${cursor.name}".source = "${cursor.package}/share/icons/${cursor.name}";
+            ".icons/default/index.theme".text = default_index_theme;
+          };
+
+          xdg.config.files = lib.optionalAttrs (cfg.theme.css != "") (
+            [
+              "4.0"
+              "3.0"
+            ]
+            |> map (version: lib.nameValuePair "gtk-${version}/gtk.css" { text = cfg.theme.css; })
+            |> builtins.listToAttrs
+          );
         };
-
-        hj.systemd.services.dconf-cleanup = {
-          description = "Cleanup unmanaged dconf keys";
-          wantedBy = [ "graphical-session.target" ];
-          partOf = [ "graphical-session.target" ];
-          serviceConfig.Type = "oneshot";
-          script = # bash
-            ''
-              STATE_DIR="${config.hj.xdg.state.directory}/hjem-dconf"
-              mkdir -p "$STATE_DIR"
-
-              OLD_STATE="$STATE_DIR/keys.json"
-              NEW_STATE="${managedKeysJson}"
-
-              if [[ -f "$OLD_STATE" ]]; then
-                ${lib.getExe pkgs.jq} -r -n \
-                  --slurpfile old "$OLD_STATE" \
-                  --slurpfile new "$NEW_STATE" \
-                  '($old[] - $new[])[]' | while read -r key; do
-                    echo "Resetting unmanaged dconf key: $key"
-                    ${lib.getExe pkgs.dconf} reset "$key"
-                done
-              fi
-
-              cp "$NEW_STATE" "$OLD_STATE"
-            '';
-        };
-
-        hj.xdg.data.files = {
-          "icons/${cursor.name}".source = "${cursor.package}/share/icons/${cursor.name}";
-          "icons/default/index.theme".text = default_index_theme;
-        };
-
-        hj.files = {
-          ".icons/${cursor.name}".source = "${cursor.package}/share/icons/${cursor.name}";
-          ".icons/default/index.theme".text = default_index_theme;
-        };
-
-        hj.xdg.config.files = lib.optionalAttrs (cfg.theme.css != "") (
-          [
-            "4.0"
-            "3.0"
-          ]
-          |> map (version: lib.nameValuePair "gtk-${version}/gtk.css" { text = cfg.theme.css; })
-          |> builtins.listToAttrs
-        );
 
         programs.dconf = {
           enable = true;

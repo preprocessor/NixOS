@@ -50,24 +50,26 @@
     in
     {
       config = mkIf cfg.enable {
-        hj.packages = [ cfg.package ];
+        hj = {
+          packages = [ cfg.package ];
 
-        hj.environment.sessionVariables = lib.mkMerge [
-          (mkIf cfg.enableSessionWide {
-            MANGOHUD = 1;
-            MANGOHUD_DLSYM = 1;
-          })
-          (mkIf (cfg.envConfig && cfg.settings != { }) {
-            MANGOHUD_CONFIG = renderEnvString cfg.settings;
-          })
-        ];
+          environment.sessionVariables = lib.mkMerge [
+            (mkIf cfg.enableSessionWide {
+              MANGOHUD = 1;
+              MANGOHUD_DLSYM = 1;
+            })
+            (mkIf (cfg.envConfig && cfg.settings != { }) {
+              MANGOHUD_CONFIG = renderEnvString cfg.settings;
+            })
+          ];
 
-        hj.xdg.config.files = {
-          "MangoHud/MangoHud.conf" = mkIf (cfg.settings != { }) { text = renderSettings cfg.settings; };
-        }
-        // lib.mapAttrs' (
-          n: v: lib.nameValuePair "MangoHud/${n}.conf" { text = renderSettings v; }
-        ) cfg.settingsPerApplication;
+          xdg.config.files = {
+            "MangoHud/MangoHud.conf" = mkIf (cfg.settings != { }) { text = renderSettings cfg.settings; };
+          }
+          // lib.mapAttrs' (
+            n: v: lib.nameValuePair "MangoHud/${n}.conf" { text = renderSettings v; }
+          ) cfg.settingsPerApplication;
+        };
       };
 
       options.my.mangohud = {

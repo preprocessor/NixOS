@@ -18,7 +18,7 @@
         package = lib.mkPackageOption pkgs "app2unit" { };
       };
 
-      config = lib.mkIf (cfg.enable) {
+      config = lib.mkIf cfg.enable {
         hj.packages = [ cfg.package ];
 
         hj.environment.sessionVariables = {

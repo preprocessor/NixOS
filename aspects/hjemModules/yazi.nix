@@ -23,7 +23,7 @@
       cfg = config.my.yazi;
     in
     {
-      config = lib.mkIf (config.my.yazi.enable) (
+      config = lib.mkIf config.my.yazi.enable (
         lib.mkMerge [
           {
             hj.packages = [ cfg.package ];

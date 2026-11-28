@@ -41,7 +41,7 @@
           };
         }
 
-        (lib.mkIf (config.programs.fish.enable) {
+        (lib.mkIf config.programs.fish.enable {
           hj.xdg.config.files."fish/config.fish".text = ''
             if not test -n "$__HJEM_ENV_INIT"
               source "${config.hj.environment.loadEnv}"
@@ -50,7 +50,7 @@
           '';
         })
 
-        (lib.mkIf (config.programs.bash.enable) {
+        (lib.mkIf config.programs.bash.enable {
           programs.bash.loginShellInit = "source ${config.hj.environment.loadEnv}";
         })
       ];

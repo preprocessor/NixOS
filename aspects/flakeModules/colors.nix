@@ -98,9 +98,9 @@
     schema:
     let
       scheme = schema |> ensureBase24 |> addMnemonicNames;
-      noHashtag = scheme |> lib.mapAttrs (_: v: stripHashtag v);
-      asRgb8 = noHashtag |> lib.mapAttrs (_: v: hexToRgb v);
-      asRgb = asRgb8 |> lib.mapAttrs (_: rgb: normalizeRgb rgb);
+      noHashtag = scheme |> lib.mapAttrs (_: stripHashtag);
+      asRgb8 = noHashtag |> lib.mapAttrs (_: hexToRgb);
+      asRgb = asRgb8 |> lib.mapAttrs (_: normalizeRgb);
     in
     scheme // { inherit noHashtag asRgb8 asRgb; };
 }

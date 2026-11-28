@@ -2,7 +2,6 @@
   modules.host.xyz =
     {
       constants,
-      pkgs,
       ...
     }:
     {

@@ -139,7 +139,7 @@
             cfg.desktopTuiEntries
             |> lib.mapAttrs' (
               name: value: {
-                name = (name |> lib.replaceStrings [ " " ] [ "_" ]);
+                name = name |> lib.replaceStrings [ " " ] [ "_" ];
                 value = {
                   inherit name;
                   icon = "kitty";

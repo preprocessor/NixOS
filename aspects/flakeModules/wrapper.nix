@@ -200,7 +200,7 @@ let
       };
     };
 
-  wrapperUtils = (
+  wrapperUtils =
     { config, pkgs, ... }:
     {
       _module.args = {
@@ -229,8 +229,7 @@ let
           ini = generate pkgs.formats.ini;
         };
       };
-    }
-  );
+    };
 
   wrap =
     pkgs: spec:

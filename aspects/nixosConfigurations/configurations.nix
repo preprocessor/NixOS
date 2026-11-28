@@ -29,7 +29,7 @@ let
           scheme = mkScheme config.schemes.${hostConfig.scheme};
           constants = {
             username = hostConfig.user;
-            stateVersion = hostConfig.stateVersion;
+            inherit (hostConfig) stateVersion;
             homedir = "/home/${hostConfig.user}";
             cfgdir = "/home/${hostConfig.user}/Configuration/NixOS";
           };

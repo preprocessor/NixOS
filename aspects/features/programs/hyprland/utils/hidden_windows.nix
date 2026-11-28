@@ -20,7 +20,7 @@
           }
         ];
 
-        hidden_windows = (
+        hidden_windows =
           [
             "login"
             "signin"
@@ -31,8 +31,7 @@
           |> map (title: {
             match = { inherit title; };
             rules.tag = "+hidden";
-          })
-        );
+          });
       };
     };
   };
