@@ -13,6 +13,11 @@
           PasswordAuthentication = false;
           PermitEmptyPasswords = false;
           KbdInteractiveAuthentication = false;
+          # Only the admin account and the forgejo git shell may log in.
+          AllowUsers = [
+            constants.username
+            "git"
+          ];
         };
       };
 
@@ -22,10 +27,8 @@
     };
 
   modules.host.ramiel = {
-    # Let the non-root SSH client bind local 443 for the tunnel.
-    boot.kernel.sysctl."net.ipv4.ip_unprivileged_port_start" = 443;
-
-    # Resolve the dashboard to the local end of the tunnel.
+    # Resolve the dashboard to the local end of the tunnel (browsed as
+    # https://stats.wyspr.xyz:8443; no privileged local port needed).
     networking.extraHosts = "127.0.0.1 stats.wyspr.xyz";
 
     my.openssh.settings.Host = {
@@ -39,7 +42,7 @@
       "goaccess" = {
         HostName = "xyz.wyspr.xyz";
         User = "wyspr";
-        LocalForward = [ "443 127.0.0.1:443" ];
+        LocalForward = [ "8443 127.0.0.1:443" ];
         ExitOnForwardFailure = "yes";
         ServerAliveInterval = 30;
       };

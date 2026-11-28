@@ -3,12 +3,13 @@
     services.openssh.settings.LogLevel = "VERBOSE";
 
     # Custom fail2ban filter for the GTM access log format.
-    # Matches 400 (malformed/binary requests), 403 (denied by ACL), 404 (not
-    # found), 444 (closed by the catch-all vhost above).
+    # Matches 444 only — the catch-all vhost above closes the connection with
+    # no response. 400/403/404 are ordinary client noise (scanners, deleted
+    # links) and are not worth a ban on their own.
     # No journalmatch — forces file-based reading from the access log.
     environment.etc."fail2ban/filter.d/nginx-deny-gtm.conf".text = ''
       [Definition]
-      failregex = ^<HOST> - \[.*?\] "[^"]*" (?:400|403|404|444) \d+
+      failregex = ^<HOST> - \[.*?\] "[^"]*" 444 \d+
       ignoreregex =
       datepattern = ^[^\[]*\[({DATE})
     '';
@@ -44,17 +45,7 @@
           logpath = /var/log/nginx/access.log
           maxretry = 5
           findtime = 60
-          ignoreip = 127.0.0.0/8 ::1 10.0.10.0/24 192.168.0.0/24
-        '';
-
-        # Ban IPs that hit webhook rate limits (reads nginx error log from journal)
-        nginx-ratelimit = ''
-          enabled = true
-          filter = nginx-limit-req
-          backend = systemd
-          maxretry = 10
-          findtime = 60
-          ignoreip = 127.0.0.0/8 ::1 10.0.10.0/24 192.168.0.0/24
+          ignoreip = 127.0.0.0/8 10.0.0.0/8 192.168.0.0/16 ::1
         '';
 
         # apache-nohome-iptables = {
@@ -71,15 +62,6 @@
         #     maxretry = 5;
         #   };
         # };
-
-        dovecot = {
-          settings = {
-            # block IPs which failed to log-in
-            # aggressive mode add blocking for aborted connections
-            filter = "dovecot[mode=aggressive]";
-            maxretry = 3;
-          };
-        };
       };
     };
   };

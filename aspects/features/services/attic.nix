@@ -45,6 +45,13 @@
       services.nginx.virtualHosts."cache.wyspr.xyz" = {
         enableACME = true;
         forceSSL = true;
+
+        # The global cap is 1m, but Nix cache uploads (nar/closure uploads)
+        # are far larger; lift the cap for this vhost only.
+        extraConfig = ''
+          client_max_body_size 0;
+        '';
+
         locations."/" = {
           proxyPass = "http://${cfg.settings.listen}";
           extraConfig = ''

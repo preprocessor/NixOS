@@ -1,19 +1,21 @@
 {
-  modules.host.xyz = { pkgs, ... }: {
+  modules.host.xyz = {
     services.nginx = {
       enable = true;
-      package = pkgs.nginxStable.overrideAttrs {
-        version = "1.30.7";
-        src = pkgs.fetchurl {
-          url = "https://nginx.org/download/nginx-1.30.7.tar.gz";
-          hash = "sha256-JWW1yDcFDpWPcPsPc8SOK8pFQq00n9NW9G+wxyYQvG4=";
-        };
-      };
-      clientMaxBodySize = "0";
+      clientMaxBodySize = "1m";
       recommendedProxySettings = true;
       recommendedTlsSettings = true;
       recommendedOptimisation = true;
       recommendedGzipSettings = true;
+
+      # http{}-level defaults: hide the nginx version banner and pin clients
+      # to HTTPS. Merged with the log_format/access_log block in the GoAccess
+      # module (commonHttpConfig is a list of lines).
+      commonHttpConfig = ''
+        server_tokens off;
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+      '';
+
       virtualHosts = {
         # Catch-all for requests that name no vhost: a bare IP, an unknown Host
         # header, or an SNI nothing here serves. Without this nginx answers such
