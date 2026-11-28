@@ -3,10 +3,13 @@
     programs.nh = {
       enable = true;
       clean = {
-        # Nix GC is configured once in system.nix (nix.gc); running nh's
-        # cleaner too would create a second GC timer and an evaluation warning.
+        # nix.gc in system.nix owns store cleanup. Enabling nh's cleaner too
+        # triggers a nixpkgs evaluation warning about duplicate GC timers; it
+        # does not block the build. Tradeoff: nix.gc does not prune direnv
+        # gc-roots, so those can accumulate until removed manually or with
+        # `nh clean`/`direnv prune`. Re-enable nh.clean only if its direnv
+        # root cleanup is wanted and nix.gc is disabled.
         enable = false;
-        extraArgs = "--keep-since 5d --keep 5";
       };
     };
   };

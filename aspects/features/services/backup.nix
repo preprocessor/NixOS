@@ -59,7 +59,22 @@
             "/var/lib/forgejo"
             "/var/lib/forgejo-dumps"
           ];
-          timerConfig.OnCalendar = "daily";
+          # Never copy a live SQLite database. The forgejo-dump archive is the
+          # consistent DB artifact; the rest of /var/lib/forgejo holds repos,
+          # LFS objects, and custom files.
+          extraBackupArgs = [ "--exclude=/var/lib/forgejo/data/forgejo.db*" ];
+          pruneOpts = [
+            "--keep-daily 7"
+            "--keep-weekly 4"
+            "--keep-monthly 6"
+            "--group-by host"
+          ];
+          initialize = true;
+          timerConfig = {
+            OnCalendar = "01:30";
+            Persistent = true;
+            RandomizedDelaySec = "30m";
+          };
         };
       };
     };
@@ -75,7 +90,18 @@
             "/var/lib/jellyfin"
             "/var/lib/lidarr"
           ];
-          timerConfig.OnCalendar = "daily";
+          pruneOpts = [
+            "--keep-daily 7"
+            "--keep-weekly 4"
+            "--keep-monthly 6"
+            "--group-by host"
+          ];
+          initialize = true;
+          timerConfig = {
+            OnCalendar = "01:30";
+            Persistent = true;
+            RandomizedDelaySec = "30m";
+          };
         };
       };
     };
