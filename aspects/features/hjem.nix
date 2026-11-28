@@ -10,7 +10,6 @@
   modules.core =
     {
       constants,
-      packages',
       config,
       lib,
       ...
@@ -23,8 +22,6 @@
 
       config = lib.mkMerge [
         {
-          nixpkgs.overlays = [ (_: _: { inherit (packages'.hjem) smfh; }) ];
-
           hjem.clobberByDefault = true;
 
           hj = {

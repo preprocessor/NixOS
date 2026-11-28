@@ -12,7 +12,7 @@
 
           servers.irchighway = {
             nickname = constants.username;
-            username = constants.username;
+            inherit (constants) username;
             realname = constants.username;
             server = "irc.irchighway.net";
             use_tls = false;

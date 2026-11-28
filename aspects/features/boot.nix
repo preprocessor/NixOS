@@ -5,6 +5,7 @@
         loader.systemd-boot.enable = true;
         kernelParams = [
           "systemd.show_status=auto"
+          # Only desktop hosts get a quiet boot; servers keep their boot messages.
           "quiet"
         ];
         loader.efi.canTouchEfiVariables = true;

@@ -18,7 +18,7 @@
 
       programs.fish = {
         enable = true;
-        extraCompletionPackages = config.hj.packages;
+        generateCompletions = false;
         shellInit = /* fish */ ''
           fish_vi_key_bindings # Vim mode
 

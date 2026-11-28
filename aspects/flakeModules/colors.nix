@@ -93,7 +93,7 @@
         // scheme;
 
       stripHashtag = lib.removePrefix "#";
-      normalizeRgb = lib.mapAttrs (_: c: c / 256.0);
+      normalizeRgb = lib.mapAttrs (_: c: c / 255.0);
     in
     schema:
     let

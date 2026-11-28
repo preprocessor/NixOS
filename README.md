@@ -205,8 +205,8 @@ The color schemes themselves are defined in [`schemes.nix`](./aspects/flakeModul
 Modules are organized under the top-level `modules` set and split into the following categories:
 
 - `modules.core` — common configuration modules provided to every host
-- `modules.hardware.<profile>` — hardware-specific modules
-- `modules.host.<hostname>` — per host modules
+- `modules.hardware.<profile>` — hardware-specific modules, selected by the host's `hardware` name
+- `modules.host.<hostname>` — per host modules, selected automatically by the host's name
 - `modules.features.<name>` — opt-in feature sets like `bluetooth`, `gaming`, `comms`
 
 A host just lists the modules it wants and the hardware it uses, then the final module list is assembled from those sets.

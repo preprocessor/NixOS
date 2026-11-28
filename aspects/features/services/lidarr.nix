@@ -3,10 +3,6 @@
     services.lidarr = {
       enable = true;
       openFirewall = false;
-
-      settings = {
-
-      };
     };
   };
 }
