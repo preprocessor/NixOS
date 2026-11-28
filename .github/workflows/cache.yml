@@ -126,7 +126,7 @@ jobs:
           fi
           echo "EOF" >> "$GITHUB_OUTPUT"
       - name: Notify Discord
-        if: needs.prepare-matrix.result != 'skipped'
+        if: needs.prepare-matrix.result != 'skipped' && (needs.prepare-matrix.result != 'success' || needs.build-packages.result != 'skipped')
         uses: sarisia/actions-status-discord@v1.16.0
         with:
           webhook: ${{ secrets.DISCORD_WEBHOOK }}
