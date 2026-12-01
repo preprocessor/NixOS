@@ -7,16 +7,14 @@
 
   modules = {
     core =
-      { config, pkgs, ... }:
+      { pkgs, ... }:
       {
         imports = [ inputs.sops-nix.nixosModules.sops ];
         environment.systemPackages = [ pkgs.sops ];
 
         sops = {
           useSystemdActivation = true;
-          # Must be readable during activation: neededForUsers secrets are decrypted before
-          # users are created, so the filesystem holding this key needs neededForBoot = true.
-          age.keyFile = "${config.hj.xdg.config.directory}/sops/age/keys.txt";
+          age.keyFile = "/var/lib/sops/age/keys.txt";
         };
       };
 
