@@ -10,12 +10,9 @@
       constants,
       inputs,
       config,
-      pkgs,
       ...
     }:
     {
-      hj.packages = [ pkgs.smem ];
-
       programs.fish = {
         enable = true;
         generateCompletions = false;

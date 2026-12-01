@@ -3,6 +3,7 @@
     features.desktop = {
       boot = {
         loader.systemd-boot.enable = true;
+        loader.timeout = 1;
         kernelParams = [
           "systemd.show_status=auto"
           # Only desktop hosts get a quiet boot; servers keep their boot messages.
@@ -21,7 +22,7 @@
       };
     };
 
-    core = { scheme, ... }: {
+    core = { scheme, lib, ... }: {
       console.colors = with scheme.noHashtag; [
         base00
         red
@@ -43,7 +44,7 @@
 
       boot = {
         consoleLogLevel = 3;
-        loader.timeout = 5;
+        loader.timeout = lib.mkDefault 5;
         kernelParams = [
           "udev.log_level=3"
         ];

@@ -1,5 +1,6 @@
 {
-  modules.core = { pkgs, ... }: {
+  # TODO: add my.wifi options module
+  modules.features.wifi = { pkgs, ... }: {
     hj.packages = [ pkgs.wifitui ];
   };
 

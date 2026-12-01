@@ -20,7 +20,6 @@
 
   modules.core =
     {
-      packages',
       pkgs,
       lib,
       ...
@@ -32,29 +31,15 @@
         pkgs.dix
       ];
 
-      hj.packages =
-        with pkgs;
-        [
-          uutils-coreutils-noprefix
-          trash-cli
-          ripgrep
-          chafa
-          croc
-          wget
-          tree
-          just # a command runner
-          fd # faster find
-          sd # sed alternative
-          jq # parse json
-          cbonsai
-          pipes-rs
-          drift
-          pond
-          neo
-        ]
-        ++ (with packages'; [
-          pixprint
-          rsakura
-        ]);
+      hj.packages = with pkgs; [
+        uutils-coreutils-noprefix
+        ripgrep
+        wget
+        tree
+        just # a command runner
+        fd # faster find
+        sd # sed alternative
+        jq # parse json
+      ];
     };
 }

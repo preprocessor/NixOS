@@ -11,6 +11,7 @@
       printing
       desktop
       gaming
+      godot
       neovim
       yazi
       comms

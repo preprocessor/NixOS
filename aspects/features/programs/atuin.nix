@@ -1,5 +1,5 @@
 {
-  modules.core = {
+  modules.features.desktop = {
     my.atuin = {
       enable = true;
       settings = {
