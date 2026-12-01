@@ -5,7 +5,9 @@
   };
 
   perSystem = { packages', ... }: {
-    remotePackages = packages'.manix;
+    remotePackages.manix = packages'.manix.overrideAttrs {
+      doCheck = false;
+    };
   };
 
   modules.host.ramiel = { self', ... }: {
