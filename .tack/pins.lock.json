@@ -19,6 +19,7 @@
     "hjem": "github:feel-co/hjem",
     "hypr-motif": "github:preprocessor/hypr-motif",
     "lithic": "github:NotAShelf/lithic",
+    "manix": "github:manic-systems/manix",
     "mddog": "github:qu8n/mddog/issue-20-add-linux-support",
     "nixos-core": "github:manic-systems/nixos-core",
     "nixpkgs": "github:NixOS/nixpkgs/nixpkgs-unstable",
@@ -221,6 +222,15 @@
     "rev": "d954a6ca6897d1c9c066270481d83edc2be3176b",
     "narHash": "sha256-3bL3VZpTFAGO0bwrZ/nK7amhfS0EmbAdI6xYF1deFMc=",
     "lastModified": 1793580471
+  },
+  "manix": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "manix",
+    "rev": "492dd9af8b5a5c57cc65c5b33f1f02156bf79f7c",
+    "narHash": "sha256-BcQdixTA/GfIav11mEnqzwvS55HbS4Bw1KS03CZxj0g=",
+    "lastModified": 1796086814,
+    "public": true
   },
   "mddog": {
     "type": "github",
