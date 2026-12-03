@@ -1,4 +1,28 @@
 {
+  modules.host.xyz =
+    { constants, ... }:
+    {
+      services.openssh = {
+        enable = true;
+        openFirewall = true;
+        settings = {
+          PermitRootLogin = "no";
+          PasswordAuthentication = false;
+          PermitEmptyPasswords = false;
+          KbdInteractiveAuthentication = false;
+          # Only the admin account and the forgejo git shell may log in.
+          AllowUsers = [
+            constants.username
+            "git"
+          ];
+        };
+      };
+
+      users.users.${constants.username}.openssh.authorizedKeys.keys = [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB090gyVUFUA85M9cAjah1Me0juj+ZvfKjr8WZqrSAjm"
+      ];
+    };
+
   modules.host.ramiel =
     { constants, ... }:
     {
