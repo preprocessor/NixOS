@@ -157,9 +157,9 @@
     "type": "git",
     "url": "https://git.wyspr.xyz/preprocessor/forgejo-theme",
     "ref": "HEAD",
-    "rev": "ce1239f8674421d29bd84f0785c46dc8c0db60c8",
-    "narHash": "sha256-Q9qxDrsbnLr7yROxRWDG8IeJDvWFznKjFszEbEZaKS0=",
-    "lastModified": 1796263715
+    "rev": "56c2f3180ef127bf5df77953c9d445d391c3721a",
+    "narHash": "sha256-16yz92eUjAwZN+rbYxriNc7LwuRXbOytOIOYvhTP4uU=",
+    "lastModified": 1796404651
   },
   "fragment-mono": {
     "type": "github",

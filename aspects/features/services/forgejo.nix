@@ -46,11 +46,6 @@
           repository.DISABLE_STARS = true;
           service.DISABLE_REGISTRATION = true;
           session.COOKIE_SECURE = true;
-          other = {
-            SHOW_FOOTER_TEMPLATE_LOAD_TIME = false;
-            SHOW_FOOTER_POWERED_BY = false;
-            SHOW_FOOTER_VERSION = false;
-          };
         };
       };
 
