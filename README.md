@@ -59,14 +59,14 @@ It's implemented with a handful of small helpers:
 - `systemInput` narrows a flake-shaped input to a single system, dropping the system
   layer so `inputs'.foo.packages.bar` means `inputs.foo.packages.${system}.bar`.
 - `withSystem` builds the per-system argument bundle.
-- output transposition flips `system → category → derivation` into the
-  `category → system → derivation` shape flake outputs expect.
+- output transposition flips `system -> category -> derivation` into the
+  `category -> system -> derivation` shape flake outputs expect.
 
 The result is a flake that still looks normal from the outside (`packages.x86_64-linux.*`,
 `nixosConfigurations.*`) but gives every module the same ergonomic arguments
 flake-parts users get.
 
-## Tack module + flake app + fish completions
+## Tack module + flake app
 
 > **File:** [`tack.nix`](./aspects/flakeModules/tack.nix)
 
@@ -87,10 +87,13 @@ The custom TOML generator:
 
 ```nix
 {
+  # In any .nix file
   tack.inputs.hjem = {
     url = "gh:feel-co/hjem";
     group = "nix";
   };
+
+  ...
 }
 ```
 ```sh
@@ -102,9 +105,6 @@ nix run .#write-tack
 url = "gh:feel-co/hjem"
 group = "nix"
 ```
-Finally, `self'.packages.tack-fish-completions` takes tack's inputs and groups and uses them to generate fish
-completions for tack subcommands that take an input or group name as an argument,
-such as `tack update` or `tack materialize`
 
 ## Module based package wrapper
 > **File:** [`wrapper.nix`](./aspects/flakeModules/wrapper.nix)
