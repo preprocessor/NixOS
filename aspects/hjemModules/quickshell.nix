@@ -24,8 +24,12 @@
             ExecStart = "${lib.getExe cfg.package}";
             Restart = "on-failure";
 
-            MemoryHigh = "512M";
-            MemoryMax = "768M";
+            KillSignal = "SIGKILL";
+            TimeoutStopSec = 5;
+            ExecStartPre = "-${pkgs.procps}/bin/pkill -KILL -f \"cava -p %t/quickshell/hover-\"";
+
+            MemoryHigh = "1536M";
+            MemoryMax = "2048M";
           };
         };
       };
@@ -41,13 +45,13 @@
               runtimePackages = with pkgs; [
                 kdePackages.qtmultimedia
                 qt6.qtquick3d
-                ddcutil
                 imagemagick
-                cava
-                python3
-                hyprpaper
-                app2unit
+                traceroute
                 libnotify
+                app2unit
+                python3
+                ddcutil
+                cava
               ];
 
               qmlImportPath = lib.makeSearchPath pkgs.kdePackages.qtbase.qtQmlPrefix runtimePackages; # lib/qt-6/qml
