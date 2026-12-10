@@ -283,10 +283,7 @@ in
                 preferLocalBuild = true;
               };
 
-              runtimeInputs = [
-                self'.packages.tack
-                config.my.delta
-              ];
+              runtimeInputs = [ self'.packages.tack ];
 
               text =
                 let
