@@ -4,6 +4,8 @@
     {
       my.xdg.desktopEntries."uuctl".noDisplay = true;
 
+      programs.seahorse.enable = true;
+
       services = {
         graphical-desktop.enable = true;
         speechd.enable = lib.mkForce false;
