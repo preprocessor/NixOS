@@ -25,10 +25,6 @@
           warp_on_toggle_special = 2,
         },
 
-        binds = {
-          workspace_back_and_forth = true,
-        },
-
         misc = {
           force_default_wallpaper = 0,    -- Set to 0 or 1 to disable the anime mascot wallpapers
           disable_hyprland_logo   = true, -- If true disables the random hyprland logo / anime girl background. :(
@@ -46,16 +42,16 @@
           repeat_rate        = 40,
 
           follow_mouse       = 2,
-          mouse_refocus       = false,
+          mouse_refocus      = false,
 
-          focus_on_close      = 2,
+          focus_on_close     = 2,
           float_switch_override_focus = 0,
         },
       })
 
       -- Restore wallpaper on monitor reconnect
       hl.on("monitor.added", function()
-        hl.dispatch(hl.dsp.exec_raw("waypaper --restore"))
+        -- hl.dispatch(hl.dsp.exec_raw("waypaper --restore"))
       end)
     '';
   };

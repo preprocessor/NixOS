@@ -1,11 +1,16 @@
 {
-  modules.features.desktop = {
+  modules.features.desktop = { scheme, ... }: {
     my.hyprland.lua.files."appearance".content = /* lua */ ''
       hl.config({
         general = {
           gaps_in     = 0,
           gaps_out    = 0,
-          border_size = 0,
+          border_size = 2,
+
+          col = {
+            active_border   = "rgb(${scheme.noHashtag.base05})",
+            inactive_border = "rgb(ffffff)",
+          },
         },
 
         decoration = {

@@ -1,5 +1,5 @@
 {
-  modules.features.desktop = {
+  modules.features.desktop = { scheme, ... }: {
     my.hyprland = {
       lua.files = {
         "keybinds.hide_windows".content = /* lua */ ''
@@ -17,6 +17,22 @@
             name = "hide rule";
             match.tag = "hidden";
             rules.no_screen_share = true;
+          }
+          {
+            name = "hidden border colors";
+            match = {
+              tag = "hidden";
+              focus = false;
+            };
+            rules.border_color = "rgb(${scheme.noHashtag.magenta})";
+          }
+          {
+            name = "hidden active border colors";
+            match = {
+              tag = "hidden";
+              focus = true;
+            };
+            rules.border_color = "rgb(${scheme.noHashtag.bright-red})";
           }
         ];
 
