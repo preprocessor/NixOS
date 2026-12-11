@@ -5,7 +5,7 @@ rust-overlay = "rust-overlay"
 systems = "systems"
 
 [omit_inputs]
-names = ["flake-compat", "pre-commit-hooks", "treefmt-nix"]
+names = ["flake-compat","pre-commit-hooks","treefmt-nix"]
 
 [shorturls]
 applefont = "https://devimages-cdn.apple.com/design/resources/download/{path}.dmg"
@@ -46,6 +46,12 @@ type = "fetch"
 url = "gh:dlyongemallo/diffview-plus.nvim/ba05af7a295dcd8449bd03ebb3aead8268a5c379"
 type = "fetch"
 
+[inputs.discord-phoenix]
+url = "https://dl.redeem.saarland/desktop/gd033504/discord-phoenix-linux-x64.AppImage"
+frozen = true
+group = "discord"
+type = "fixed"
+
 [inputs.disko]
 url = "gh:nix-community/disko"
 group = "nix"
@@ -68,7 +74,6 @@ type = "fetch"
 [inputs.forgejo-theme]
 url = "xyz:forgejo-theme"
 frozen = true
-type = "fetch"
 
 [inputs.fragment-mono]
 url = "gh:dtinth/fragment-mono-weights"
@@ -94,9 +99,6 @@ type = "fetch"
 url = "gh:feel-co/hjem"
 group = "nix"
 
-[inputs.hypr-motif]
-url = "gh:preprocessor/hypr-motif"
-
 [inputs.lithic]
 url = "gh:NotAShelf/lithic"
 group = "gaming"
@@ -109,9 +111,7 @@ group = "nix"
 url = "gh:qu8n/mddog/issue-20-add-linux-support"
 frozen = true
 group = "cli"
-patches = [
-  "https://gist.githubusercontent.com/onelocked/10889b2ce08bd001867958980ef05679/raw/b13c78ccbb9e69a402ae7f89fbb7b35bfeba9ff4/mddog-mardown-fix.patch",
-]
+patches = ["https://gist.githubusercontent.com/onelocked/10889b2ce08bd001867958980ef05679/raw/b13c78ccbb9e69a402ae7f89fbb7b35bfeba9ff4/mddog-mardown-fix.patch"]
 type = "fetch"
 
 [inputs.nixos-core]
@@ -184,6 +184,12 @@ group = "nix"
 url = "gh:Gerg-L/spicetify-nix"
 group = "general"
 
+[inputs.sunbird]
+url = "https://assets.sunbird.tools/plugins/libphoenix-linux-x86_64.so"
+frozen = true
+group = "discord"
+type = "fixed"
+
 [inputs.sxyazi]
 url = "gh:sxyazi/yazi"
 group = "yazi"
@@ -191,9 +197,7 @@ group = "yazi"
 [inputs.systemctl-tui]
 url = "gh:rgwood/systemctl-tui"
 group = "tui"
-patches = [
-  "https://gist.githubusercontent.com/preprocessor/9cfc416aef8684374849a14284639be9/raw/5447789e89192e5ec6acdb959f88a20d0cbbd5a6/systemctl-tui_square_borders.patch",
-]
+patches = ["https://gist.githubusercontent.com/preprocessor/9cfc416aef8684374849a14284639be9/raw/5447789e89192e5ec6acdb959f88a20d0cbbd5a6/systemctl-tui_square_borders.patch"]
 type = "fetch"
 
 [inputs.tack]
