@@ -18,7 +18,6 @@
     {
       pkgs,
       inputs,
-      self',
       ...
     }:
     {
