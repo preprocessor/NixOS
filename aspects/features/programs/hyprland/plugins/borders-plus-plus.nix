@@ -18,7 +18,7 @@
                     border_1 = "rgb(000000)",
                   },
 
-                  border_size_1 = 1,
+                  border_size_1 = 2,
                 },
               },
             })
