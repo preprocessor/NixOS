@@ -26,14 +26,14 @@
         ];
         # extraPackages = [ pkgs.latencyflex-vulkan ];
         # extraCompatPackages =  [ pkgs.steamtinkerlaunch ];
-        package = pkgs.steam.override {
-          # extraPkgs = _: [ pkgs.modengine3 ];
-          extraEnv = {
-            STEAM_EXTRA_COMPAT_TOOLS_PATHS = lib.join ":" [
-              "\${HOME}/.steam/root/compatibilitytools.d"
-            ];
-          };
-        };
+        # package = pkgs.steam.override {
+        #   # extraPkgs = _: [ pkgs.modengine3 ];
+        #   extraEnv = {
+        #     STEAM_EXTRA_COMPAT_TOOLS_PATHS = lib.join ":" [
+        #       "\${HOME}/.steam/root/compatibilitytools.d"
+        #     ];
+        #   };
+        # };
       };
 
       _file = ./steam.nix;
