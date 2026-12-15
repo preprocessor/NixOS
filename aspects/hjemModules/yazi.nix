@@ -71,7 +71,6 @@
               package = self'.packages.yazi;
               env.YAZI_CONFIG_HOME = files.yazi.dir;
               runtimePackages = with pkgs; [
-                ouch-rar
                 ffmpeg
                 xxhash
                 exiv2

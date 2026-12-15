@@ -7,12 +7,13 @@
     hardware = "desktop-pc";
     modules = with config.modules.features; [
       sudolessReboot
+      kdeconnect
       bluetooth
       printing
       desktop
       gaming
-      godot
       neovim
+      godot
       yazi
       comms
       rocm

@@ -43,15 +43,21 @@
           default =
             let
               runtimePackages = with pkgs; [
+                kdePackages.kdeconnect-kde
                 kdePackages.qtmultimedia
+                android-tools # adb for phone widget
                 qt6.qtquick3d
                 imagemagick
                 traceroute
                 libnotify
+                tesseract # used for ocr
                 app2unit
                 python3
                 ddcutil
-                cava
+                scrcpy # phone viewer
+                wtype # used for emoji picker
+                zbar # used for reading qr
+                cava # used for audio visualizer
               ];
 
               qmlImportPath = lib.makeSearchPath pkgs.kdePackages.qtbase.qtQmlPrefix runtimePackages; # lib/qt-6/qml
