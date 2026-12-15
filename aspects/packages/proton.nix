@@ -24,7 +24,7 @@
       ...
     }:
     {
-      remotePackages = {
+      packages = {
         proton-ge = pkgs.stdenvNoCC.mkDerivation (finalAttrs: {
           pname = "Proton-GE";
           version = meta.proton-ge.version;

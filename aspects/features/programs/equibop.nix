@@ -1,7 +1,7 @@
 {
   modules.features.comms = { self', ... }: {
     my.equibop = {
-      enable = true;
+      enable = false;
 
       package = self'.packages.equibop;
 
