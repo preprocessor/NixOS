@@ -42,12 +42,17 @@ url = "gh:SHORiN-KiWATA/cliphist-tui"
 group = "cliphist"
 type = "fetch"
 
+[inputs.creamlinux-installer]
+url = "gh:Novattz/creamlinux-installer"
+frozen = true
+type = "fetch"
+
 [inputs.diffview-plus]
 url = "gh:dlyongemallo/diffview-plus.nvim/ba05af7a295dcd8449bd03ebb3aead8268a5c379"
 type = "fetch"
 
 [inputs.discord-phoenix]
-url = "https://dl.redeem.saarland/desktop/gd033504/discord-phoenix-linux-x64.AppImage"
+url = "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101321/full.distro"
 frozen = true
 group = "discord"
 type = "fixed"
@@ -55,11 +60,6 @@ type = "fixed"
 [inputs.disko]
 url = "gh:nix-community/disko"
 group = "nix"
-
-[inputs.equicord]
-url = "gh:Equicord/Equicord"
-frozen = true
-type = "fetch"
 
 [inputs.extra-metadata]
 url = "gh:boydaihungst/file-extra-metadata.yazi"
@@ -108,10 +108,8 @@ url = "gh:manic-systems/manix"
 group = "nix"
 
 [inputs.mddog]
-url = "gh:qu8n/mddog/issue-20-add-linux-support"
-frozen = true
+url = "gh:qu8n/mddog"
 group = "cli"
-patches = ["https://gist.githubusercontent.com/onelocked/10889b2ce08bd001867958980ef05679/raw/b13c78ccbb9e69a402ae7f89fbb7b35bfeba9ff4/mddog-mardown-fix.patch"]
 type = "fetch"
 
 [inputs.nixos-core]
@@ -154,6 +152,12 @@ tag = "GE-Proton{version}"
 type = "fixed"
 unpack = "tarball"
 
+[inputs.quickcord]
+url = "xyz:quickcord"
+frozen = true
+group = "discord"
+type = "flake"
+
 [inputs.rsakura]
 url = "gh:preprocessor/rsakura"
 group = "tui"
@@ -184,7 +188,7 @@ group = "nix"
 url = "gh:Gerg-L/spicetify-nix"
 group = "general"
 
-[inputs.sunbird]
+[inputs.sunbird-so]
 url = "https://assets.sunbird.tools/plugins/libphoenix-linux-x86_64.so"
 frozen = true
 group = "discord"

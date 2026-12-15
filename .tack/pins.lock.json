@@ -6,10 +6,10 @@
     "chicago-font": "github:nikdog/chicago-font",
     "cliphist-src": "github:sentriz/cliphist",
     "cliphist-tui-src": "github:SHORiN-KiWATA/cliphist-tui",
+    "creamlinux-installer": "github:Novattz/creamlinux-installer",
     "diffview-plus": "github:dlyongemallo/diffview-plus.nvim/ba05af7a295dcd8449bd03ebb3aead8268a5c379",
-    "discord-phoenix": "https://dl.redeem.saarland/desktop/gd033504/discord-phoenix-linux-x64.AppImage",
+    "discord-phoenix": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101321/full.distro",
     "disko": "github:nix-community/disko",
-    "equicord": "github:Equicord/Equicord",
     "extra-metadata": "github:boydaihungst/file-extra-metadata.yazi",
     "fish-completion-sync": "github:iynaix/fish-completion-sync",
     "forgejo-theme": "git+https://git.wyspr.xyz/preprocessor/forgejo-theme",
@@ -20,7 +20,7 @@
     "hjem": "github:feel-co/hjem",
     "lithic": "github:NotAShelf/lithic",
     "manix": "github:manic-systems/manix",
-    "mddog": "github:qu8n/mddog/issue-20-add-linux-support",
+    "mddog": "github:qu8n/mddog",
     "nixos-core": "github:manic-systems/nixos-core",
     "nixpkgs": "github:NixOS/nixpkgs/nixpkgs-unstable",
     "nixtopsy": "github:amaanq/nixtopsy",
@@ -29,13 +29,14 @@
     "pixprint": "github:preprocessor/pixprint",
     "proton-cachyos": "https://github.com/CachyOS/proton-cachyos/releases/download/{tag}/proton-cachyos-{version}-slr-x86_64_v3.tar.xz",
     "proton-ge": "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/{tag}/{tag}-x86_64.tar.gz",
+    "quickcord": "git+https://git.wyspr.xyz/preprocessor/quickcord",
     "rsakura": "github:preprocessor/rsakura",
     "sf-compact": "https://devimages-cdn.apple.com/design/resources/download/SF-Compact.dmg",
     "sf-mono": "https://devimages-cdn.apple.com/design/resources/download/SF-Mono.dmg",
     "sf-pro": "https://devimages-cdn.apple.com/design/resources/download/SF-Pro.dmg",
     "sops-nix": "github:Mic92/sops-nix",
     "spicetify-nix": "github:Gerg-L/spicetify-nix",
-    "sunbird": "https://assets.sunbird.tools/plugins/libphoenix-linux-x86_64.so",
+    "sunbird-so": "https://assets.sunbird.tools/plugins/libphoenix-linux-x86_64.so",
     "sxyazi": "github:sxyazi/yazi",
     "systemctl-tui": "github:rgwood/systemctl-tui",
     "tack": "github:manic-systems/tack",
@@ -97,6 +98,19 @@
     "narHash": "sha256-GtRI74NdZNmIOh8xlgWdMTmW7wCpLpMNDQ1NClr99NY=",
     "lastModified": 1792771539
   },
+  "creamlinux-installer": {
+    "type": "github",
+    "owner": "Novattz",
+    "repo": "creamlinux-installer",
+    "rev": "fe2626f63a1154c2dbf2f0657eecd8373e79afc3",
+    "narHash": "sha256-nNigo4ZbIAFGekxLsoEL4uwwY9+KMW60DAwjNV4re9k=",
+    "lastModified": 1795786189,
+    "archive": {
+      "hash": "sha256-V4j7zQAxfDaqsjGOWwLhoEokqN7n/JYo+JCDLbAKyPw=",
+      "outHash": "sha256-iBLWuYROHTzKnAxTUOxIXOM4yOj46VEv8a0r5LwxJcc="
+    },
+    "public": true
+  },
   "diffview-plus": {
     "type": "github",
     "owner": "dlyongemallo",
@@ -111,8 +125,8 @@
   },
   "discord-phoenix": {
     "type": "fixed",
-    "url": "https://dl.redeem.saarland/desktop/gd033504/discord-phoenix-linux-x64.AppImage",
-    "sha256": "sha256-NAqMDCyykU265/LyRIrlhRvFadrGG+6Znak1jhG/dyQ=",
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101321/full.distro",
+    "sha256": "sha256-UMvHljG9H0JvAbd1MzwMLVeapOVlwifYu7X+OMYShXc=",
     "unpack": "file"
   },
   "disko": {
@@ -122,19 +136,6 @@
     "rev": "e1bafa5eb173b5449fd61e5cb39ec175418fb15e",
     "narHash": "sha256-wqU68YYaaIq4x24qBe3IrlnOwxrB5DPYrHY2gbDIcWs=",
     "lastModified": 1796912355,
-    "public": true
-  },
-  "equicord": {
-    "type": "github",
-    "owner": "Equicord",
-    "repo": "Equicord",
-    "rev": "96c4bc842e6a35942754d246ed9f691896ceb21e",
-    "narHash": "sha256-XZa5xfHLXx7DnwKC+rlGJB4Eg9+D7tOnjUwa2r8Y7vc=",
-    "lastModified": 1796879862,
-    "archive": {
-      "hash": "sha256-beIsJ4cCFWWxVcWXeEY2tZ/bX1AYIKDQtAHMlXED7BU=",
-      "outHash": "sha256-OVkfTDpa0OjLc+fJMQnVadldCvCMJv3hjZJIRMD9/XY="
-    },
     "public": true
   },
   "extra-metadata": {
@@ -236,23 +237,14 @@
     "type": "github",
     "owner": "qu8n",
     "repo": "mddog",
-    "rev": "85de46d8128474f98a7583256ad0dda47889e417",
-    "narHash": "sha256-GyPw8ugDxGRTvcBYMZC8sfehW7UZonsV9PCMhBjc9s4=",
-    "lastModified": 1795372343,
-    "patched": {
-      "path": "/nix/store/p7a47xkg8p3jxrp4sizigfyxxzf5gxl6-source",
-      "narHash": "sha256-w43opVkX5orfYUCIhXNC03w2YN61yLmcu+XakoYJr2k=",
-      "lastModified": 1795372343,
-      "patches": [
-        {
-          "source": "https://gist.githubusercontent.com/onelocked/10889b2ce08bd001867958980ef05679/raw/b13c78ccbb9e69a402ae7f89fbb7b35bfeba9ff4/mddog-mardown-fix.patch",
-          "url": "https://gist.githubusercontent.com/onelocked/10889b2ce08bd001867958980ef05679/raw/b13c78ccbb9e69a402ae7f89fbb7b35bfeba9ff4/mddog-mardown-fix.patch",
-          "file": "patches/mddog/mddog-mardown-fix.patch",
-          "sha256": "fc6dbdfb5f22244327fc7c816ef61f2e9535c65705b3991b4d6aaee5f32d76d2"
-        }
-      ],
-      "diff": "a89f56f3056ab71f3e297453a4f5ea19985565d3f7ba7f8319a07f8533e1c03a"
-    }
+    "rev": "fe743bf96c226230e64683ff0b8300e14245daa1",
+    "narHash": "sha256-EkA/TI5dOvmApMQV1bIeKRFalcOGvL6jewcpMYbTIOA=",
+    "lastModified": 1796927923,
+    "archive": {
+      "hash": "sha256-Px4Pob4PC6xjC/Hp+afbTL7scZpYlaJdXzlZo4mV4bg=",
+      "outHash": "sha256-l57MVABXNTkm2i5lK6Tb09y4XsNVaQayBPfNxJR/M/M="
+    },
+    "public": true
   },
   "nixos-core": {
     "type": "github",
@@ -285,9 +277,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nixvim",
-    "rev": "b67578f451bd779e79ec42f8153a403421a4b266",
-    "narHash": "sha256-1d33ym1V/UxX9pcNbrpG0/P8riFHE8VuVAc3T8WN52I=",
-    "lastModified": 1794943345,
+    "rev": "7a670a66c735f4d27b61975625582d535ae85644",
+    "narHash": "sha256-x3cu6AZKei3BG8NfQTQ0jX06tDyxgHGB1hl9WzNx1ug=",
+    "lastModified": 1796767873,
     "public": true
   },
   "ny": {
@@ -320,6 +312,14 @@
     "tag": "GE-Proton11-17",
     "version": "11-17"
   },
+  "quickcord": {
+    "type": "git",
+    "url": "https://git.wyspr.xyz/preprocessor/quickcord",
+    "ref": "HEAD",
+    "rev": "6995e08be5de5be6461400a25a22cbdf16ebe795",
+    "narHash": "sha256-x0ZjvYK0UtavJk8yZ6AtY++xnqpUHZhs69wpHNFKxz0=",
+    "lastModified": 1797189165
+  },
   "rsakura": {
     "type": "github",
     "owner": "preprocessor",
@@ -339,7 +339,7 @@
   "sf-compact": {
     "type": "fixed",
     "url": "https://devimages-cdn.apple.com/design/resources/download/SF-Compact.dmg",
-    "sha256": "sha256-wdDjROut1m62LwP4I3hMzknxeH9WVj+wmPygH8VUE1w=",
+    "sha256": "sha256-vdUBRbrITmSDsmYSctPF5bSn6Yf8F9LK6kDxsVIXr3A=",
     "unpack": "file"
   },
   "sf-mono": {
@@ -351,7 +351,7 @@
   "sf-pro": {
     "type": "fixed",
     "url": "https://devimages-cdn.apple.com/design/resources/download/SF-Pro.dmg",
-    "sha256": "sha256-sn/mYi8fqWpwfHPcpmZtQ5w1sxLVsdR+DimA5hjrSyg=",
+    "sha256": "sha256-CtitFyghLPSBIGyYseX4r+bo2XPhTRw30SXW5Uma1u0=",
     "unpack": "file"
   },
   "sops-nix": {
@@ -372,10 +372,10 @@
     "lastModified": 1795350154,
     "public": true
   },
-  "sunbird": {
+  "sunbird-so": {
     "type": "fixed",
     "url": "https://assets.sunbird.tools/plugins/libphoenix-linux-x86_64.so",
-    "sha256": "sha256-xrIduk+gqPh0RCRXfKLiDgXAGyudNviI+vD7G2K6QbA=",
+    "sha256": "sha256-0NM9h9K96VBOuFgEIo6bkCXHTLNuIVsXlbWBk7rrmrg=",
     "unpack": "file"
   },
   "sxyazi": {
