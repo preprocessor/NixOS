@@ -3,7 +3,6 @@
 
   tack.inputs.forgejo-theme = {
     url = "xyz:forgejo-theme";
-    type = "fetch";
     frozen = true;
   };
 
@@ -19,6 +18,8 @@
       cfg = config.services.forgejo;
     in
     {
+      imports = [ inputs.forgejo-theme.nixosModules.default ];
+
       services.forgejo = {
         enable = true;
         user = "git";
@@ -26,10 +27,6 @@
         stateDir = "/var/lib/forgejo";
         database.type = "sqlite3";
         settings = {
-          ui = {
-            DEFAULT_THEME = "amber";
-            THEMES = "forgejo-auto, forgejo-light, forgejo-dark, amber";
-          };
           time.DEFAULT_UI_LOCATION = config.time.timeZone;
           server = {
             DOMAIN = "git.wyspr.xyz";
@@ -49,6 +46,11 @@
         };
       };
 
+      services.forgejo-theme = {
+        enable = true;
+        setDefaultTheme = true;
+      };
+
       services.nginx.virtualHosts.${cfg.settings.server.DOMAIN} = {
         enableACME = true;
         forceSSL = true;
@@ -63,6 +65,13 @@
           "/" = {
             proxyPass = "http://${cfg.settings.server.HTTP_ADDR}:${toString cfg.settings.server.HTTP_PORT}";
             proxyWebsockets = true;
+          };
+          "/og" = {
+            proxyPass = "http://${config.services.forgejo-theme.listenAddress}";
+            extraConfig = ''
+              proxy_intercept_errors on;
+              error_page 404 500 502 503 504 = /assets/img/amber-og.png;
+            '';
           };
           "= /login" = {
             return = "302 https://$host/user/login";
@@ -98,14 +107,6 @@
           ];
 
           files = [
-            {
-              src = "${inputs.forgejo-theme}/theme-amber.css";
-              dest = "${cfg.customDir}/public/assets/css/theme-amber.css";
-            }
-            {
-              src = "${inputs.forgejo-theme}/footer.tmpl";
-              dest = "${cfg.customDir}/templates/custom/footer.tmpl";
-            }
             {
               src = "${icon}";
               dest = "${cfg.customDir}/public/assets/img/logo.svg";
