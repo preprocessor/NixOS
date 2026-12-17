@@ -21,7 +21,7 @@
     );
 
   perSystem = { inputs, pkgs, ... }: {
-    remotePackages.discord-phoenix = pkgs.stdenv.mkDerivation (finalAttrs: {
+    packages.discord-phoenix = pkgs.stdenv.mkDerivation (finalAttrs: {
       pname = "discord-phoenix";
       version = "latest";
       src = inputs.discord-phoenix;

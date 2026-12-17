@@ -14,8 +14,8 @@
       gaming
       neovim
       godot
-      yazi
       comms
+      yazi
       rocm
     ];
   };
