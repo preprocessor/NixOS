@@ -102,10 +102,6 @@ group = "nix"
 url = "gh:NotAShelf/lithic"
 group = "gaming"
 
-[inputs.manix]
-url = "gh:manic-systems/manix"
-group = "nix"
-
 [inputs.mddog]
 url = "gh:qu8n/mddog"
 group = "cli"
@@ -155,6 +151,9 @@ unpack = "tarball"
 url = "xyz:quickcord"
 group = "discord"
 type = "flake"
+
+[inputs.rls]
+url = "gh:onelocked/rls"
 
 [inputs.rsakura]
 url = "gh:preprocessor/rsakura"

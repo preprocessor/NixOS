@@ -19,7 +19,6 @@
     "helvetica-font": "github:Kyles-World/Helvetica-Font",
     "hjem": "github:feel-co/hjem",
     "lithic": "github:NotAShelf/lithic",
-    "manix": "github:manic-systems/manix",
     "mddog": "github:qu8n/mddog",
     "nixos-core": "github:manic-systems/nixos-core",
     "nixpkgs": "github:NixOS/nixpkgs/nixpkgs-unstable",
@@ -30,6 +29,7 @@
     "proton-cachyos": "https://github.com/CachyOS/proton-cachyos/releases/download/{tag}/proton-cachyos-{version}-slr-x86_64_v3.tar.xz",
     "proton-ge": "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/{tag}/{tag}-x86_64.tar.gz",
     "quickcord": "git+https://git.wyspr.xyz/preprocessor/quickcord",
+    "rls": "github:onelocked/rls",
     "rsakura": "github:preprocessor/rsakura",
     "sf-compact": "https://devimages-cdn.apple.com/design/resources/download/SF-Compact.dmg",
     "sf-mono": "https://devimages-cdn.apple.com/design/resources/download/SF-Mono.dmg",
@@ -166,9 +166,9 @@
     "type": "git",
     "url": "https://git.wyspr.xyz/preprocessor/forgejo-theme",
     "ref": "HEAD",
-    "rev": "b9e760f1306261c0e1368e6452b93e38ab58cd34",
-    "narHash": "sha256-WlzcZCiwScuGE2jH0/jdAcTRTe+GWvIFEyAbLwyFB/g=",
-    "lastModified": 1796513054
+    "rev": "07ead3f9ca555140bf8bf62b78d37b502fd4b419",
+    "narHash": "sha256-UWNCh+bA2yeCh4a+EX4gyUW/OiyhmY4DBSYohIfXPlc=",
+    "lastModified": 1797600631
   },
   "fragment-mono": {
     "type": "github",
@@ -223,15 +223,6 @@
     "rev": "d954a6ca6897d1c9c066270481d83edc2be3176b",
     "narHash": "sha256-3bL3VZpTFAGO0bwrZ/nK7amhfS0EmbAdI6xYF1deFMc=",
     "lastModified": 1793580471
-  },
-  "manix": {
-    "type": "github",
-    "owner": "manic-systems",
-    "repo": "manix",
-    "rev": "5cc4538ab1d0f67fdb04750af76e579762ba0c65",
-    "narHash": "sha256-vxVQ7GVkp2yxu7iLqm6/XSn/erQFl7qSY/x+HSeifzM=",
-    "lastModified": 1796603448,
-    "public": true
   },
   "mddog": {
     "type": "github",
@@ -319,6 +310,15 @@
     "rev": "6995e08be5de5be6461400a25a22cbdf16ebe795",
     "narHash": "sha256-x0ZjvYK0UtavJk8yZ6AtY++xnqpUHZhs69wpHNFKxz0=",
     "lastModified": 1797189165
+  },
+  "rls": {
+    "type": "github",
+    "owner": "onelocked",
+    "repo": "rls",
+    "rev": "5d0d302ee5d2e5ad9ffb317e822a14eeec7d3d97",
+    "narHash": "sha256-KDv0mSUrgVJ1p4VO8L993+/D4v1G1IAhbkg5UFV/B4E=",
+    "lastModified": 1796411296,
+    "public": true
   },
   "rsakura": {
     "type": "github",
