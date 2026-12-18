@@ -14,7 +14,9 @@
     };
   };
 
-  modules.host.ramiel = {
-    programs.nh.flake = "$HOME/Configuration/NixOS"; # sets NH_FLAKE variable for you
-  };
+  modules.host.ramiel =
+    { constants, ... }:
+    {
+      programs.nh.flake = constants.cfgdir; # sets NH_FLAKE variable for you
+    };
 }
