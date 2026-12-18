@@ -38,8 +38,8 @@
             args = with scheme; [
               "--dark"
               "--line-numbers"
-              "--hyperlinks"
-              # "--hyperlinks-file-link-format=lazygit-edit://{path}:{line}"
+              # LazyGit maps diff rows via OSC 1717; OSC 8 links steal plain clicks.
+              "--hyperlinks=false"
               "--line-fill-method=ansi"
               "--commit-style='${yellow}'"
               "--file-style='${bright-red}'"
