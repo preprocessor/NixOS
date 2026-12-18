@@ -104,10 +104,10 @@
                   };
                 })
 
-                (lib.optionalAttrs (cfg.flavor != "") {
+                (lib.optionalAttrs (cfg.flavor != { }) {
                   flavor = {
                     path = "config/flavors/wyspr.yazi/flavor.toml";
-                    file = wlib.toml "flafor.toml" cfg.flavor;
+                    file = wlib.toml "flavor.toml" cfg.flavor;
                   };
                 })
 
