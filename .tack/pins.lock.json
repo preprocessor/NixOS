@@ -374,11 +374,11 @@
   },
   "sunbird-so": {
     "type": "fixed",
-    "url": "https://github.com/sunbird-tools/sunbird/releases/download/v0.8.3/libphoenix-linux-x86_64.so",
-    "sha256": "sha256-JOLOI7seMubPAR/qMV3VPNwwUDLC2p9RCI6OX+AjfJQ=",
+    "url": "https://github.com/sunbird-tools/sunbird/releases/download/v0.8.4/libphoenix-linux-x86_64.so",
+    "sha256": "sha256-bAcPPH0hHtsfo73ingSnN9QiH1eviJtCaqpDWYm1OU8=",
     "unpack": "file",
-    "tag": "v0.8.3",
-    "version": "0.8.3"
+    "tag": "v0.8.4",
+    "version": "0.8.4"
   },
   "sxyazi": {
     "type": "github",
