@@ -26,100 +26,102 @@
     {
       self',
       pkgs,
-      config,
       lib,
       ...
     }:
-    let
-      mddSplit = pkgs.writeShellApplication {
-        name = "yazi-mdd-split";
-        runtimeInputs = [
-          config.my.kitty.package
-          self'.packages.mddog
-          pkgs.util-linux
-        ];
-        text = ''
-          if [ -z "''${MDD_SPLIT_DETACHED:-}" ]; then
-            MDD_SPLIT_DETACHED=1 exec setsid -f "$0" "$@"
-          fi
-          exec </dev/null >/dev/null 2>&1
-          win="''${KITTY_WINDOW_ID:?not running inside kitty}"
-          [ -S /tmp/kitty ] && sock="unix:/tmp/kitty" || sock="''${KITTY_LISTEN_ON:?no kitty remote control socket}"
-          k() { kitty @ --to "$sock" "$@"; }
-
-          close() { k close-window --match="var:yazi_mdd=$win" >/dev/null 2>&1 || true; }
-
-          case "''${1:-}" in
-            open)
-              close
-              k launch \
-                --next-to="id:$win" \
-                --location=vsplit \
-                --keep-focus \
-                --var "yazi_mdd=$win" \
-                -- mdd "$2"
-              ;;
-            close) close ;;
-            *) echo "usage: $0 open <file> | close" >&2; exit 2 ;;
-          esac
-        '';
-      };
-    in
     {
-      hj.packages = [
-        self'.packages.mddog
-        mddSplit
-      ];
-      my.yazi = {
-        plugins = lib.mkAfter {
-          mdd-split = pkgs.yaziPlugins.mkYaziPlugin {
-            pname = "mdd-split";
-            version = "local";
-            src =
-              pkgs.writeTextDir "main.lua" # lua
-                ''
-                  local M = {}
+      hj.packages = [ self'.packages.mddog ];
 
-                  local current = nil
+      my.yazi.plugins = lib.mkAfter {
+        mddog = pkgs.yaziPlugins.mkYaziPlugin {
+          pname = "mdd-preview";
+          version = "local";
+          src =
+            pkgs.writeTextDir "main.lua" # lua
+              ''
+                local M = {}
 
-                  local hovered = ya.sync(function()
-                    local h = cx.active.current.hovered
-                    return h and tostring(h.url) or nil
-                  end)
-
-                  local preview_hidden = ya.sync(function() return rt.mgr.ratio[3] == 0 end)
-
-                  local function markdown(url)
-                    return url:match("%.md$") or url:match("%.markdown$") or url:match("%.mdx$")
+                function M:peek(job)
+                  local cache = ya.file_cache(job)
+                  if not cache then
+                      return
                   end
-
-                  local function preview(visible)
-                    if preview_hidden() == visible then
-                      ya.emit("plugin", { "toggle-pane", "min-preview" })
-                    end
+                  cache = Url(string.format("%s-%dx%d-%d", tostring(cache), job.area.w, job.area.h, job.skip))
+                  if not fs.cha(cache) then
+                      local output, err = Command("mdd")
+                          :arg({
+                              "--render", tostring(cache),
+                              "--cols", tostring(job.area.w),
+                              "--rows", tostring(job.area.h),
+                              "--scroll", tostring(job.skip),
+                              tostring(job.file.path),
+                          })
+                          :output()
+                      if not output then
+                          return ya.preview_widget(job, Err("Failed to start `mdd`, error: %s", err))
+                      elseif not output.status.success then
+                          return ya.preview_widget(job, Err("mdd failed: %s", output.stderr))
+                      end
+                      local scroll = tonumber(output.stdout:match("^(%d+)"))
+                      if scroll and scroll < job.skip then
+                          fs.remove("file", cache)
+                          return ya.emit("peek", { scroll, only_if = job.file.url, upper_bound = true })
+                      end
                   end
+                  local _, err = ya.image_show(cache, job.area)
+                  ya.preview_widget(job, err)
+                end
 
-                  function M:setup()
-                    ps.sub("hover", function()
-                      local url = hovered()
-                      if url and not markdown(url) then url = nil end
-                      if url == current then return end
-                      current = url
-
-                      preview(url == nil)
-                      ya.async(function() Command("yazi-mdd-split"):arg(url and { "open", url } or { "close" }):spawn() end)
-                    end)
+                function M:seek(job)
+                  local h = cx.active.current.hovered
+                  if not h or h.url ~= job.file.url then
+                      return
                   end
+                  local sign = job.units < 0 and -1 or 1
+                  local step = sign * math.max(1, math.floor(math.abs(job.units) * job.area.h / 10))
+                  ya.emit("peek", { math.max(0, cx.active.preview.skip + step), only_if = job.file.url })
+                end
 
-                  return M
-                '';
-          };
+                return M
+              '';
         };
-        initLua =
-          lib.mkAfter # lua
-            ''
-              require("mdd-split"):setup()
-            '';
       };
+
+      my.yazi.settings.plugin.prepend_previewers = lib.mkBefore [
+        {
+          url = "*.md";
+          run = "mddog";
+        }
+        {
+          url = "*.markdown";
+          run = "mddog";
+        }
+      ];
+
+      my.yazi.settings.opener.mddog = [
+        {
+          run = "mdd %s";
+          block = true;
+          desc = "mddog";
+          for = "unix";
+        }
+      ];
+
+      my.yazi.settings.open.prepend_rules = [
+        {
+          url = "*.md";
+          use = [
+            "mddog"
+            "edit"
+          ];
+        }
+        {
+          url = "*.markdown";
+          use = [
+            "mddog"
+            "edit"
+          ];
+        }
+      ];
     };
 }
