@@ -1,6 +1,6 @@
 {
   modules.features.nixvim =
-    { lib, ... }:
+    { lib, constants, ... }:
     let
       inherit (lib.nixvim) mkRaw;
     in
@@ -105,7 +105,7 @@
               icon = " ";
               key = "c";
               desc = "Config";
-              action = ":lua Snacks.dashboard.pick('files'; {cwd ='~/Configuration/Neovim/'})";
+              action = ":lua Snacks.dashboard.pick('files'; {cwd = '${constants.cfgdir}'})";
             }
             filler
             {
