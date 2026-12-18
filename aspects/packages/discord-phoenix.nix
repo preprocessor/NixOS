@@ -26,6 +26,8 @@
       version = "latest";
       src = inputs.discord-phoenix;
 
+      meta.mainProgram = finalAttrs.pname;
+
       nativeBuildInputs = with pkgs; [
         brotli
         autoPatchelfHook
