@@ -54,11 +54,7 @@
     };
 
   modules.features.desktop =
-    {
-      pkgs,
-      lib,
-      ...
-    }:
+    { config, lib, ... }:
     {
       my.lazygit = {
         enable = true;
@@ -67,14 +63,13 @@
           git = {
             autoFetch = false;
             overrideGpg = true;
-            paging.colorArg = "always";
             update = {
               days = 365;
               method = "never";
             };
             diffRenderers = [
-              { command = "${lib.getExe pkgs.hunk} pager --transparent-bg"; }
-              { command = "${lib.getExe pkgs.hunk} pager --transparent-bg --mode=split"; }
+              { command = "${lib.getExe config.my.delta.package}"; }
+              { command = "${lib.getExe config.my.delta.package} --side-by-side"; }
             ];
           };
 
