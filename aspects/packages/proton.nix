@@ -78,7 +78,7 @@
         replace = tag: "${tag}-x86_64";
       };
 
-      packages.proton-caccyos = mkProton {
+      packages.proton-cachyos = mkProton {
         name = "Proton-CachyOS";
         replace = tag: "proton-${tag}-x86_64_v3";
       };
