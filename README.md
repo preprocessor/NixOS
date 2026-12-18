@@ -68,7 +68,7 @@ flake-parts users get.
 
 ## Tack module + flake app
 
-> **File:** [`tack.nix`](./aspects/flakeModules/tack.nix)
+> **File:** [`tack.nix`](./aspects/core/tack.nix)
 
 Tack is declaratively configured and managed using the top-level `tack` option.
 This option mirrors the layout of pins.toml for ease of use and compatibility.
@@ -107,7 +107,7 @@ group = "nix"
 ```
 
 ## Module based package wrapper
-> **File:** [`wrapper.nix`](./aspects/flakeModules/wrapper.nix)
+> **File:** [`wrapper.nix`](./aspects/core/wrapper.nix)
 
 `wrapPackage` is a function that takes a module as an argument and returns a wrapped package derivation.
 The following options are available to be used in the module to define a package.
@@ -157,7 +157,7 @@ It also provides `wlib.out` which returns the wrapper's output path.
 
 ## Remote package builds
 
-> **File:** [`remote-build.nix`](./aspects/flakeModules/remote-build.nix)
+> **File:** [`remote-build.nix`](./aspects/core/remote-build.nix)
 
 `remotePackages` is a per-system option for packages that should be built by CI and
 pushed to the binary cache instead of being built locally.
@@ -186,7 +186,7 @@ them to the Attic cache. `modules.core` adds the public substituters and trusted
 needed to consume that cache.
 
 ## Colorschemes
-> **File:** [`colors.nix`](./aspects/flakeModules/colors.nix)
+> **File:** [`colors.nix`](./aspects/core/colors.nix)
 
 This is a stripped-down base16.nix.
 Give it a scheme attribute and the `mkScheme` function normalizes it to base24, adds mnemonic names (`red`, `bright-blue`, ..), and exposes a few useful forms:
@@ -200,7 +200,7 @@ The color schemes themselves are defined in [`schemes.nix`](./aspects/flakeModul
 
 ## Composable host configurations
 
-> **File:** [`configurations.nix`](./aspects/nixosConfigurations/configurations.nix)
+> **File:** [`configurations.nix`](./aspects/core/configurations.nix)
 
 Modules are organized under the top-level `modules` set and split into the following categories:
 
@@ -212,7 +212,7 @@ Modules are organized under the top-level `modules` set and split into the follo
 A host just lists the modules it wants and the hardware it uses, then the final module list is assembled from those sets.
 So enabling a feature on a configuration is one word, not a copy-paste of config.
 
-> **File:** [`ramiel.nix`](./aspects/nixosConfigurations/ramiel/ramiel.nix)
+> **File:** [`ramiel.nix`](./aspects/configurations/ramiel/ramiel.nix)
 ```nix
 { config, ... }:
 {
@@ -227,7 +227,6 @@ So enabling a feature on a configuration is one word, not a copy-paste of config
       desktop
       gaming
       neovim
-      comms
       rocm
     ];
   };
@@ -244,7 +243,6 @@ modules.features.printing
 modules.features.desktop
 modules.features.gaming
 modules.features.neovim
-modules.features.comms
 modules.features.rocm
 ```
 
@@ -256,20 +254,14 @@ modules.features.rocm
 gets user-level package and dotfile management without home-manager. The module also aliases
 `hj` to `hjem.users.<user>`.
 
-[`aspects/hjemModules/`](./aspects/hjemModules) contribute user-level modules
-through `modules.core`, usually by setting `hj.packages`, `hj.xdg.config.files`, or
-`hj.environment.sessionVariables`.
-
 ## Repository layout
 
 ```text
 .
 ├── flake.nix                  # the perSystem / output machinery
 ├── aspects/
-│   ├── flakeModules/          # flake-level modules (tack, wrapper, remote-build, colors, sops, ..)
-│   ├── hjemModules/           # hjem (user) level modules (kitty, hyprland, yazi, ...)
-│   ├── nixosConfigurations/
-│   │   ├── configurations.nix # host schema and custom module system
+│   ├── core/                  # flake-level modules (tack, wrapper, remote-build, colors, sops, ..)
+│   ├── configurations/
 │   │   ├── ramiel/            # my desktop pc
 │   │   └── xyz/               # a vps that hosts my package cache and personal git server
 │   ├── packages/              # package overrides/wrappers
