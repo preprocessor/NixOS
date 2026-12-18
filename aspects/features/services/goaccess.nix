@@ -20,6 +20,10 @@
       dataDir = "/var/lib/goaccess";
       logsDir = "/var/log/goaccess";
 
+      # Default HTTPS port is implicit in browser origins.
+      tunnelAuthority =
+        if cfg.tunnelPort == 443 then cfg.domain else "${cfg.domain}:${toString cfg.tunnelPort}";
+
       ExecStart = pkgs.writeShellScript "goaccess-start" ''
         set -eu
 
@@ -42,8 +46,8 @@
           --real-time-html
           --addr=127.0.0.1
           --port=${toString cfg.port}
-          --ws-url=wss://${cfg.domain}:${toString cfg.tunnelPort}/ws
-          --origin=https://${cfg.domain}
+          --ws-url=wss://${tunnelAuthority}/ws
+          --origin=https://${tunnelAuthority}
           --output=${dataDir}/index.html
           --db-path=${dataDir}/db
           --persist
@@ -91,11 +95,11 @@
 
         tunnelPort = lib.mkOption {
           type = lib.types.port;
-          default = 8443;
+          default = 443;
           description = ''
             Port on which the client's SSH tunnel exposes the dashboard, used
             to build the real-time WebSocket URL. Must match the `LocalForward`
-            in the client's SSH config (e.g. "8443 127.0.0.1:443").
+            in the client's SSH config (e.g. "443 127.0.0.1:443").
           '';
         };
 
@@ -171,7 +175,7 @@
           forceSSL = true;
           root = dataDir;
 
-          # Reachable through the SSH tunnel only (local 8443 forwards to
+          # Reachable through the SSH tunnel only (local 443 forwards to
           # 127.0.0.1:443 here): the tunnel lands on 127.0.0.1, while public
           # requests to the same vhost are denied.
           locations."/" = {

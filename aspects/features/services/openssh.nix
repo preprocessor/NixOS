@@ -27,8 +27,10 @@
     { constants, ... }:
     {
       # Resolve the dashboard to the local end of the tunnel (browsed as
-      # https://stats.wyspr.xyz:8443; no privileged local port needed).
+      # https://stats.wyspr.xyz). Binding local port 443 normally requires
+      # privileges; allow it so the user's ssh tunnel can own the port.
       networking.extraHosts = "127.0.0.1 stats.${constants.domain}";
+      boot.kernel.sysctl."net.ipv4.ip_unprivileged_port_start" = 443;
 
       my.openssh.settings.Host = {
         "github.com" = {
@@ -41,7 +43,7 @@
         "goaccess" = {
           HostName = "xyz.${constants.domain}";
           User = constants.username;
-          LocalForward = [ "8443 127.0.0.1:443" ];
+          LocalForward = [ "443 127.0.0.1:443" ];
           ExitOnForwardFailure = "yes";
           ServerAliveInterval = 30;
         };
