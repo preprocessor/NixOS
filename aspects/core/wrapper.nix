@@ -144,12 +144,29 @@ let
 
             # Each of the prime (') variables above are the correctly processed values for use with makeWrapper
 
-            # Files passed as strings that are NOT store paths
+            # Paths, derivations, and store-path strings are linked as symlinks; all other
+            # strings are embedded via passAsFile as file contents.
+            isSymlinkFile =
+              file:
+              !lib.isString file
+              || (builtins.hasContext file && lib.hasPrefix builtins.storeDir file && !lib.hasInfix "\n" file);
+
+            # Files passed as strings (content) get positional env names so public keys
+            # cannot shadow derivation attributes or break Bash variable expansion.
             stringFiles =
               files
-              |> lib.filterAttrs (_: { file, ... }: lib.isString file && !lib.hasPrefix builtins.storeDir file);
-            # Files to be symlinked; filter the base `files` attrset via inversion of `stringFiles` attrNames
-            symFiles = files |> lib.filterAttrs (name: _: !lib.elem name (lib.attrNames stringFiles));
+              |> lib.filterAttrs (_: { file, ... }: !isSymlinkFile file)
+              |> lib.attrNames
+              |> lib.imap0 (
+                index: name:
+                {
+                  envName = "wrapperFile${toString index}";
+                  path = files.${name}.path;
+                  file = files.${name}.file;
+                }
+              );
+            # Files to be symlinked from external paths
+            symFiles = files |> lib.filterAttrs (_: { file, ... }: isSymlinkFile file);
             # I'm lazy
             catmap =
               f: x: (if lib.isAttrs x then lib.concatMapAttrsStringSep else lib.concatMapStringsSep) "\n" f x;
@@ -157,7 +174,7 @@ let
           pkgs.runCommand "${package.name}-wrapper"
             (
               {
-                passAsFile = lib.attrNames stringFiles;
+                passAsFile = map (f: f.envName) stringFiles;
                 nativeBuildInputs = with pkgs; [
                   makeWrapper
                   lndir
@@ -166,7 +183,11 @@ let
                   mainProgram = binName;
                 };
               }
-              // (stringFiles |> lib.mapAttrs (_: { file, ... }: file))
+              // (
+                stringFiles
+                |> map (f: lib.nameValuePair f.envName f.file)
+                |> lib.listToAttrs
+              )
             )
             /* bash */ ''
               mkdir -p $out
@@ -176,13 +197,17 @@ let
 
               ${lib.optionalString (binName != upstreamMain) ''
                 # binName renames the upstream main program; remove the original
-                # binary so it does not shadow other wrappers in a composed profile.
-                rm -f $out/bin/${lib.escapeShellArg upstreamMain}
+                # binary and any existing target so the wrapper targets upstreamMain.
+                rm -f "$out/bin/"${lib.escapeShellArg upstreamMain} "$out/bin/"${lib.escapeShellArg binName}
               ''}
 
               # Generate files with passAsFile
               ${
-                stringFiles |> catmap (attrName: { path, ... }: ''install -D "''$${attrName}Path" "$out/${path}"'')
+                stringFiles
+                |> catmap (
+                  { envName, path, ... }:
+                  ''install -D "''$${envName}Path" "$out/"${lib.escapeShellArg path}''
+                )
               }
 
               # Generate symlinks from external paths
@@ -192,19 +217,19 @@ let
                   _:
                   { path, file }:
                   ''
-                    mkdir -p "$out/${lib.dirOf path}"
-                    ln -sf ${file} "$out/${path}"
+                    mkdir -p "$out/"${lib.escapeShellArg (lib.dirOf path)}
+                    ln -sf ${lib.escapeShellArg file} "$out/"${lib.escapeShellArg path}
                   ''
                 )
               }
 
-              if [ ! -e $out/bin/${mainBin} ]; then
-                makeWrapper ${lib.getExe' package upstreamMain} $out/bin/${mainBin} ${wrapperArgs}
+              if [ ! -e "$out/bin/"${mainBin} ]; then
+                makeWrapper ${lib.getExe' package upstreamMain} "$out/bin/"${mainBin} ${wrapperArgs}
               else
-                wrapProgram $out/bin/${mainBin} ${wrapperArgs}
+                wrapProgram "$out/bin/"${mainBin} ${wrapperArgs}
               fi
 
-              ${aliases |> catmap (alias: "ln -sf $out/bin/${mainBin} $out/bin/${lib.escapeShellArg alias}")}
+              ${aliases |> catmap (alias: "ln -sf \"$out/bin/\"${mainBin} \"$out/bin/\"${lib.escapeShellArg alias}")}
             '';
       };
     };
