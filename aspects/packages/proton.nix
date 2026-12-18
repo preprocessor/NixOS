@@ -21,72 +21,66 @@
       inputs,
       meta,
       pkgs,
+      lib,
       ...
     }:
+    let
+      mkProton =
+        {
+          name ? "Proton-GE", # or Proton-CachyOS
+          replace ? tag: "${tag}-x86_64",
+        }:
+        assert
+          (lib.elem name [
+            "Proton-GE"
+            "Proton-CachyOS"
+          ])
+          || throw "mkProton Error: ${name} is not a valid Proton distribution";
+        assert (builtins.isFunction replace) || throw "mkProton Error: Replace must be a function";
+        let
+          title = lib.toLower name;
+        in
+        pkgs.stdenvNoCC.mkDerivation (finalAttrs: {
+          pname = name;
+          version = meta.${title}.version;
+
+          src = inputs.${title};
+
+          dontUnpack = true;
+          dontConfigure = true;
+          dontBuild = true;
+
+          outputs = [
+            "out"
+            "steamcompattool"
+          ];
+
+          installPhase = ''
+            # Make it impossible to add to an environment. You should use the appropriate NixOS option.
+            # Also leave some breadcrumbs in the file.
+            echo "${finalAttrs.pname} should not be installed into environments. Please use programs.steam.extraCompatPackages instead." > $out
+
+            mkdir $steamcompattool
+            ln -s $src/* $steamcompattool
+            rm $steamcompattool/compatibilitytool.vdf
+            cp $src/compatibilitytool.vdf $steamcompattool
+          '';
+
+          preFixup = ''
+            substituteInPlace "$steamcompattool/compatibilitytool.vdf" \
+              --replace-fail "${replace meta.${title}.tag}" "${name}-NIX"
+          '';
+        });
+    in
     {
-      packages = {
-        proton-ge = pkgs.stdenvNoCC.mkDerivation (finalAttrs: {
-          pname = "Proton-GE";
-          version = meta.proton-ge.version;
+      packages.proton-ge = mkProton {
+        name = "Proton-GE";
+        replace = tag: "${tag}-x86_64";
+      };
 
-          src = inputs.proton-ge;
-
-          dontUnpack = true;
-          dontConfigure = true;
-          dontBuild = true;
-
-          outputs = [
-            "out"
-            "steamcompattool"
-          ];
-
-          installPhase = ''
-            # Make it impossible to add to an environment. You should use the appropriate NixOS option.
-            # Also leave some breadcrumbs in the file.
-            echo "${finalAttrs.pname} should not be installed into environments. Please use programs.steam.extraCompatPackages instead." > $out
-
-            mkdir $steamcompattool
-            ln -s $src/* $steamcompattool
-            rm $steamcompattool/compatibilitytool.vdf
-            cp $src/compatibilitytool.vdf $steamcompattool
-          '';
-
-          preFixup = ''
-            substituteInPlace "$steamcompattool/compatibilitytool.vdf" \
-              --replace-fail "${inputs._meta.proton-ge.tag}-x86_64" "Proton-GE-NIX"
-          '';
-        });
-        proton-cachyos = pkgs.stdenvNoCC.mkDerivation (finalAttrs: {
-          pname = "Proton-CachyOS";
-          version = meta.proton-cachyos.version;
-
-          src = inputs.proton-cachyos;
-
-          dontUnpack = true;
-          dontConfigure = true;
-          dontBuild = true;
-
-          outputs = [
-            "out"
-            "steamcompattool"
-          ];
-
-          installPhase = ''
-            # Make it impossible to add to an environment. You should use the appropriate NixOS option.
-            # Also leave some breadcrumbs in the file.
-            echo "${finalAttrs.pname} should not be installed into environments. Please use programs.steam.extraCompatPackages instead." > $out
-
-            mkdir $steamcompattool
-            ln -s $src/* $steamcompattool
-            rm $steamcompattool/compatibilitytool.vdf
-            cp $src/compatibilitytool.vdf $steamcompattool
-          '';
-
-          preFixup = ''
-            substituteInPlace "$steamcompattool/compatibilitytool.vdf" \
-              --replace-fail "proton-${inputs._meta.proton-cachyos.tag}-x86_64_v3" "Proton-CachyOS-NIX"
-          '';
-        });
+      packages.proton-caccyos = mkProton {
+        name = "Proton-CachyOS";
+        replace = tag: "proton-${tag}-x86_64_v3";
       };
     };
 }
