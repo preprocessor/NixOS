@@ -14,17 +14,6 @@
       ];
 
       text = ''
-        #
-        # hypr-window-props.sh - click a window and print its Hyprland properties.
-        #
-        # Usage:
-        #   ./hypr-window-props.sh                    # full client object as JSON
-        #   ./hypr-window-props.sh '.class, .title'   # apply any jq filter
-        #
-        # Move the pointer over a window to highlight it, then click. Press Esc to cancel.
-        #
-        # Requires: hyprctl (Hyprland), slurp, jq. Must run inside the Hyprland session.
-
         set -euo pipefail
 
         die() {
@@ -33,7 +22,13 @@
         }
 
         if [[ ''${1:-} == -h || ''${1:-} == --help ]]; then
-          sed -n '3,11p' "$0" | sed 's/^# \{0,1\}//'
+          cat <<'EOF'
+        Usage:
+          hyprprop                                  # full client object as JSON
+          hyprprop '.class, .title'                 # apply any jq filter
+
+        Move the pointer over a window to highlight it, then click. Press Esc to cancel.
+        EOF
           exit 0
         fi
 
