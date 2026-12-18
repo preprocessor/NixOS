@@ -196,7 +196,7 @@ Give it a scheme attribute and the `mkScheme` function normalizes it to base24, 
 - `scheme.asRgb8.base0D` — `{ r, g, b; }` in 0–255
 - `scheme.asRgb.base0D` — the same, normalized to 0–1
 
-The color schemes themselves are defined in [`schemes.nix`](./aspects/flakeModules/schemes.nix), and hosts pick one by name. This is passed to the mkScheme function and provided to the host as the `scheme` specialArg.
+The color schemes themselves are defined in [`schemes.nix`](./aspects/core/schemes.nix), and hosts pick one by name. This is passed to the mkScheme function and provided to the host as the `scheme` specialArg.
 
 ## Composable host configurations
 
