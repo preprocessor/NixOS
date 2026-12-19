@@ -9,7 +9,6 @@
     }:
     let
       cfg = config.my.lazygit;
-      yaml = pkgs.formats.yaml { };
     in
     {
       config = lib.mkIf cfg.enable {
@@ -39,14 +38,14 @@
               env.LG_CONFIG_FILE = files.config;
               files.config = {
                 path = "config/config.yml";
-                file = wlib.yaml "config.yml" config.my.lazygit.settings;
+                file = wlib.yaml "config.yml" cfg.settings;
               };
             }
           );
         };
 
         settings = lib.mkOption {
-          inherit (yaml) type;
+          type = lib.types.toml;
           default = { };
           description = "Options to go into lazygit's yaml config";
         };
