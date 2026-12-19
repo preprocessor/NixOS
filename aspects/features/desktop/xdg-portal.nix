@@ -12,7 +12,7 @@
           wlr.enable = false;
           config = {
             common = {
-              default = mkForce [ "gnome" ];
+              default = mkForce [ "hyprland" "gtk" ];
               "org.freedesktop.impl.portal.Secret" = mkForce [ "gnome-keyring" ];
               "org.freedesktop.impl.portal.Chooser" = mkForce [ "none" ];
             };
