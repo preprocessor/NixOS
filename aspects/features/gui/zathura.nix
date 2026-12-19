@@ -9,6 +9,10 @@
     }:
     let
       cfg = config.my.zathura;
+
+      formatValue = v: if lib.isBool v then lib.boolToString v else toString v;
+      formatOption = name: value: "set ${name} ${formatValue value}";
+      formatMapping = key: action: "map ${key} ${action}";
     in
     {
       options.my.zathura = {
@@ -71,7 +75,7 @@
                 path = "config/zathurarc";
                 file =
                   lib.concatLines (
-                    lib.mapAttrsToList lib.formatLine cfg.options ++ lib.mapAttrsToList lib.formatMapLine cfg.mappings
+                    lib.mapAttrsToList formatOption cfg.options ++ lib.mapAttrsToList formatMapping cfg.mappings
                   )
                   + "\n";
               };
