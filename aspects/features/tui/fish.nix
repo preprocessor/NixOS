@@ -7,9 +7,10 @@
 
   modules.core =
     {
-      constants,
+      packages',
       inputs,
       config,
+      lib,
       ...
     }:
     {
@@ -26,18 +27,17 @@
           source ${inputs.fish-completion-sync}/init.fish
 
           bind Z __onelockeds_fuzzy_zox
-          bind N __nixos_dir
           bind -M insert Z __onelockeds_fuzzy_zox
         '';
 
         shellAliases = config.environment.shellAliases // {
           cp = "cp -r ";
           mkdir = "mkdir -p";
+          ls = lib.getExe packages'.rls;
+          la = "${lib.getExe packages'.rls} -a";
 
           rmt = "trash-put ";
           rmtdir = "trash-put ";
-          shutdown = ''hyprshutdown -t "Shutting down..." --post-cmd "shutdown -P 0"'';
-          reboot = ''hyprshutdown -t "Restarting..." --post-cmd "reboot"'';
         };
 
         shellAbbrs = {
@@ -50,7 +50,6 @@
           ga = "git add .";
           gr = "cd (git rev-parse --show-toplevel)"; # cd to git root
 
-          osto = "nh os test --offline";
           ost = "nh os test";
           rb = "nh os switch";
 
@@ -63,16 +62,7 @@
 
           store.body = ''y (string match -r "/nix/store/[^/]*" (builtin realpath (type -fP $argv[1])))'';
 
-          ncp.body = ''echo "pkgs.$(nurl $(wl-paste));" | wl-copy'';
-
-          mem.body = ''
-            echo "   PID Command                        PSS"
-            smem -c "pid command pss" -nkP $argv[1] | tail -n+3
-          '';
-
           starship_transient_prompt_func.body = ''printf " \e[94m  \e[0m"'';
-
-          __nixos_dir.body = "cd ${constants.cfgdir}";
 
           __onelockeds_fuzzy_zox.body = /* fish */ ''
             set -l dir (
@@ -115,4 +105,15 @@
         };
       };
     };
+
+  modules.features.desktop = _: {
+    programs.fish = {
+      shellAliases = {
+        shutdown = ''hyprshutdown -t "Shutting down..." --post-cmd "shutdown -P 0"'';
+        reboot = ''hyprshutdown -t "Restarting..." --post-cmd "reboot"'';
+      };
+
+      shellFunctions.ncp.body = ''echo "pkgs.$(nurl $(wl-paste));" | wl-copy'';
+    };
+  };
 }
