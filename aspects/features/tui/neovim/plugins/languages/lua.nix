@@ -6,7 +6,7 @@
 
       plugins.lsp.servers.lua_ls = {
         enable = true;
-        settings.diagnostics = {
+        settings.Lua.diagnostics = {
           disable = [ "miss-name" ];
           globals = [
             "vim"

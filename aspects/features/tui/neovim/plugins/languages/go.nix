@@ -15,6 +15,6 @@
         };
       };
 
-      plugins.conform-nvim.settings.go = [ "gofmt" ];
+      plugins.conform-nvim.settings.formatters_by_ft.go = [ "gofmt" ];
     };
 }
