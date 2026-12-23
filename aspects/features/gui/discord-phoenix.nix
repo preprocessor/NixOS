@@ -21,7 +21,10 @@
       };
 
       hj.xdg.data.files."discord-phoenix/sunbird/plugins/quickcord.wasm".source =
-        packages'.quickcord.quickcord-plugin;
+        packages'.quickcord.quickcord-wasm;
+
+      hj.xdg.data.files."discord-phoenix/sunbird/native".source =
+        "${packages'.quickcord.quickcord-native}/";
 
       hj.systemd.services.quickcord = {
         enableDefaultPath = false;

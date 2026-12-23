@@ -8,7 +8,7 @@
     "cliphist-tui-src": "github:SHORiN-KiWATA/cliphist-tui",
     "creamlinux-installer": "github:Novattz/creamlinux-installer",
     "diffview-plus": "github:dlyongemallo/diffview-plus.nvim/ba05af7a295dcd8449bd03ebb3aead8268a5c379",
-    "discord-phoenix": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101321/full.distro",
+    "discord-phoenix": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/{version}/full.distro",
     "disko": "github:nix-community/disko",
     "extra-metadata": "github:boydaihungst/file-extra-metadata.yazi",
     "fish-completion-sync": "github:iynaix/fish-completion-sync",
@@ -125,9 +125,11 @@
   },
   "discord-phoenix": {
     "type": "fixed",
-    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101321/full.distro",
-    "sha256": "sha256-UMvHljG9H0JvAbd1MzwMLVeapOVlwifYu7X+OMYShXc=",
-    "unpack": "file"
+    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101989/full.distro",
+    "sha256": "sha256-jbN3ewAq93Li1iQM5hy4NgpSqy872LoujK7tUeOGKm4=",
+    "unpack": "file",
+    "tag": "x64/2.0.101989/full.distro",
+    "version": "2.0.101989"
   },
   "disko": {
     "type": "github",

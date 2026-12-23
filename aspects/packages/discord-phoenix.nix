@@ -1,7 +1,11 @@
 {
   tack.inputs =
     {
-      discord-phoenix.url = "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101321/full.distro";
+      discord-phoenix = {
+        url = "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/{version}/full.distro";
+        tag = "x64/{version}/full.distro";
+        tags_from = "https://updates.discord.com/distributions/phoenix/manifests/latest?channel=stable&platform=linux&arch=x64";
+      };
       sunbird-so = {
         url = "https://github.com/sunbird-tools/sunbird/releases/download/{tag}/libphoenix-linux-x86_64.so";
         tag = "v{version}";

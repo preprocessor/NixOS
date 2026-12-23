@@ -52,8 +52,10 @@ url = "gh:dlyongemallo/diffview-plus.nvim/ba05af7a295dcd8449bd03ebb3aead8268a5c3
 type = "fetch"
 
 [inputs.discord-phoenix]
-url = "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101321/full.distro"
+url = "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/{version}/full.distro"
 group = "discord"
+tag = "x64/{version}/full.distro"
+tags_from = "https://updates.discord.com/distributions/phoenix/manifests/latest?channel=stable&platform=linux&arch=x64"
 type = "fixed"
 
 [inputs.disko]
