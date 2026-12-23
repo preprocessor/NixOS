@@ -32,7 +32,7 @@ So instead, my flake reimplements the pieces I actually use to meet my needs and
 ## Features
 
 - [A minimal flake-parts perSystem implementation](#minimal-flake-parts-persystem-implementation)
-- [Tack as an input pinner, with a flake-file-like declarative interface](#tack-module--flake-app--fish-completions)
+- [Tack as an input pinner, with a flake-file-like declarative interface](#tack-module-flake-app)
 - [A module-based package wrapper](#module-based-package-wrapper)
 - [Remote package builds and binary caching](#remote-package-builds)
 - [Custom colorschemes available through a global `scheme` object](#colorschemes)

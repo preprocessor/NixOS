@@ -13,7 +13,7 @@
 
           def parse_args() -> argparse.Namespace:
               parser = argparse.ArgumentParser(
-                  description="Sync a YouTube playlist to a local directory as FLAC audio."
+                  description="Sync a YouTube playlist to a local directory as M4A audio."
               )
               parser.add_argument("playlist_url", help="YouTube playlist URL")
               parser.add_argument("output_dir", help="Download location")
