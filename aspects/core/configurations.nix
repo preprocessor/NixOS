@@ -60,7 +60,11 @@ let
 in
 {
   config = {
-    flake.nixosConfigurations = cfg.configurations |> lib.mapAttrs mkConfiguration;
+    flake.nixosConfigurations =
+      if !config.tack.pinsInSync then
+        throw "tack: .tack/pins.toml is out of sync with module config"
+      else
+        cfg.configurations |> lib.mapAttrs mkConfiguration;
 
     systems = lib.mkDefault (
       let

@@ -6,6 +6,9 @@
 }:
 let
   inherit (lib) mkOption types;
+  tackConfig =
+    tack: lib.removeAttrs tack [ "pinsInSync" ] |> lib.filterAttrsRecursive (_: value: !isNull value);
+  pinsToml = lib.importTOML (rootPath + /.tack/pins.toml);
 in
 {
   options.tack = {
@@ -220,6 +223,13 @@ in
         }
       );
     };
+
+    pinsInSync = mkOption {
+      type = types.bool;
+      readOnly = true;
+      default = tackConfig config.tack == pinsToml;
+      description = "Whether .tack/pins.toml is in sync with the module configuration.";
+    };
   };
 
   config = {
@@ -314,8 +324,7 @@ in
                   # The above is as minimal of a pins.toml generator that I can cook up. I did this because I was not a fan
                   # of how pkgs.formats.toml handles nested attributes. This also lets the file be written so that the inputs
                   # are last and the first item of each input is it's url.
-                  oldTackToml = lib.importTOML (rootPath + /.tack/pins.toml); # Read the current pins.toml
-                  oldInputs = oldTackToml.inputs;
+                  oldInputs = pinsToml.inputs;
                   newInputs = tack.inputs;
                   oldKeys = lib.attrNames oldInputs;
                   newKeys = lib.attrNames newInputs;
@@ -346,7 +355,7 @@ in
                   TMP_PINS="$(mktemp -t old_pins.toml.XXXXX)"
                   trap 'rm -f "$TMP_PINS"' EXIT # Delete temp file on script exit
 
-                  ${lib.optionalString (tack != oldTackToml) /* bash */ ''cp "$PINS_FILE" "$TMP_PINS"''}
+                  ${lib.optionalString (tack != pinsToml) /* bash */ ''cp "$PINS_FILE" "$TMP_PINS"''}
 
                   ${
                     newKeys
@@ -365,7 +374,7 @@ in
                     |> lib.concatLines
                   }
 
-                  ${lib.optionalString (tack != oldTackToml) /* bash */ ''
+                  ${lib.optionalString (tack != pinsToml) /* bash */ ''
                     cat << 'EOF' > "$PINS_FILE"
                     ${tackOptsToml}
                     ${tackInputsToml}
@@ -389,7 +398,7 @@ in
                     lib.optionalString (updatedInputs != [ ]) "tack update ${lib.join " " updatedInputs}"
                   }
 
-                  ${lib.optionalString (tack != oldTackToml) /* bash */ ''
+                  ${lib.optionalString (tack != pinsToml) /* bash */ ''
                     delta "$TMP_PINS" "$PINS_FILE" || true
                   ''}
                 '';
