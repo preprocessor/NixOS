@@ -32,7 +32,7 @@
             }
             {
               url = "*/";
-              run = ''piper -- ${getExe packages'.rls} --tree-depth 3 --git --show-links "$1"'';
+              run = ''piper -- ${getExe packages'.rls} --tree-depth 3 --git --show-links --force-color "$1"'';
             }
             {
               url = "*.txt.gz";

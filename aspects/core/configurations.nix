@@ -32,11 +32,7 @@ let
             inherit (hostConfig) stateVersion;
             homedir = "/home/${hostConfig.user}";
             cfgdir = "/home/${hostConfig.user}/Configuration/NixOS";
-
             domain = "wyspr.xyz";
-            gitDomain = "git.wyspr.xyz";
-            cacheUrl = "https://cache.wyspr.xyz/main";
-            cacheKey = "main:Rz328YhW+fhUPvBBhMyJyaF6XVOTh5oAzMKr0RO3ySQ=";
           };
         };
 

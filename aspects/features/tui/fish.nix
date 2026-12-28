@@ -33,8 +33,8 @@
         shellAliases = config.environment.shellAliases // {
           cp = "cp -r ";
           mkdir = "mkdir -p";
-          ls = lib.getExe packages'.rls;
-          la = "${lib.getExe packages'.rls} -a";
+          ls = "${packages'.rls}/bin/rls";
+          la = "${packages'.rls}/bin/rls -a";
 
           rmt = "trash-put ";
           rmtdir = "trash-put ";
@@ -88,7 +88,7 @@
                   --preview '
                       printf "   Tree Structure\n";
                       printf "  \033[2m────────────────\033[0m\n";
-                      eza -TL=3 --color=always --icons {2} 2>/dev/null | tail -n +2
+                      rls --tree-depth=3 {2} 2>/dev/null | tail -n +2
                   ' \
                   --preview-window="right:50%:wrap:border-left" \
                   --bind "ctrl-j:down,ctrl-k:up" \
