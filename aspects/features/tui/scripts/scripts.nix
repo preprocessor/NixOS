@@ -14,6 +14,8 @@
             "hmm"
           ];
 
+          runtimePackages = [ pkgs.gum ];
+
           linkedPackages = [
             (pkgs.writeShellScriptBin "eye" ./bin/eye)
             (pkgs.writeShellScriptBin "gbc" ./bin/gbc)
@@ -23,6 +25,8 @@
                 fetchutils
                 xrandr
                 xprop
+                sd
+                gum
               ];
             })
           ];
