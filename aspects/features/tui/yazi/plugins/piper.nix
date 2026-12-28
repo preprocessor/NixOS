@@ -1,9 +1,10 @@
 {
   modules.core =
     {
-      lib,
-      pkgs,
       config,
+      packages',
+      pkgs,
+      lib,
       ...
     }:
     let
@@ -16,7 +17,6 @@
             bat = "${getExe config.my.bat.package} -n --color=always";
             qemu-img = lib.getExe' pkgs.qemu-utils "qemu-img";
           in
-          with pkgs;
           [
             {
               mime = "text/*";
@@ -32,11 +32,11 @@
             }
             {
               url = "*/";
-              run = ''piper -- ${getExe config.my.eza.package} --color=always --icons=always --no-quotes -TL=3 -l --git --no-permissions --no-user --group-directories-first --no-filesize --no-time "$1"/'';
+              run = ''piper -- ${getExe packages'.rls} --tree-depth 3 --git --show-links "$1"'';
             }
             {
               url = "*.txt.gz";
-              run = ''piper -- ${getExe gzip} -dc "$1"'';
+              run = ''piper -- ${getExe pkgs.gzip} -dc "$1"'';
             }
           ];
 
@@ -46,7 +46,6 @@
             run = ''piper -- ${getExe pkgs.hexyl} --border=none --terminal-width=$w "$1"'';
           }
         ];
-
       };
     };
 }
