@@ -1,6 +1,7 @@
 {
   modules.core =
     {
+      scheme,
       config,
       pkgs,
       lib,
@@ -54,7 +55,64 @@
               hyprctl dispatch "hl.dsp.exec_cmd('kitty --class ${class} -e ${app}', {size = {${toString width}, ${toString height}}, float = true, center = true})"
             '';
 
+            hj.packages = with pkgs; [
+              hyprshutdown
+              cfg.package
+            ];
+
+            # Allows lua stub file to be accessed from /run/current-system/sw/share/hypr
+            environment.pathsToLink = [ "/share/hypr" ];
+
+            xdg.portal = {
+              enable = true;
+              extraPortals = [
+                pkgs.xdg-desktop-portal-hyprland
+                pkgs.xdg-desktop-portal-gtk
+              ];
+              wlr.enable = false;
+              configPackages = lib.mkDefault [ cfg.package ];
+            };
+
+            systemd.user.settings.Manager = {
+              DefaultEnvironment = "PATH=/run/wrappers/bin:/etc/profiles/per-user/%u/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin:$PATH";
+            };
+
+            programs.xwayland.enable = cfg.withXwayland;
+            programs.uwsm.enable = cfg.withUWSM;
+
             hj.xdg.config.files = {
+              "hypr/.luarc.json".text = /* json */ ''
+                {
+                  "workspace": {
+                    "library": [
+                      "${cfg.package}/share/hypr/stubs"
+                    ]
+                  }
+                }
+              '';
+
+              "hypr/xdph.conf".text = /* kdl */ ''
+                screencopy {
+                    max_fps = 60
+                    allow_token_by_default = true
+                }
+              '';
+
+              "hypr/hyprtoolkit.conf".text = with scheme.noHashtag; /* hyprlang */ ''
+                background       = 0xFF${base00}
+                base             = 0xFF${base01}
+                alternate_base   = 0xFF${base02}
+                text             = 0xFF${base05}
+                bright_text      = 0xFF${base07}
+                link_text        = 0xFF${base0C}
+                accent           = 0xFF${base0D}
+                accent_secondary = 0xFF${base0C}
+                rounding_large   = 0
+                rounding_small   = 0
+                font_family      = SF Pro
+                font_size        = 13
+              '';
+
               "hypr/hyprland.lua".text = lib.concatStrings [
                 (lib.optionalString (cfg.lua.pre != "") ''
                   -- my.hyprland.lua.pre
@@ -88,23 +146,6 @@
                   end
                 ''
               ];
-
-              "hypr/.luarc.json".text = /* json */ ''
-                {
-                  "workspace": {
-                    "library": [
-                      "${cfg.package}/share/hypr/stubs"
-                    ]
-                  }
-                }
-              '';
-
-              "hypr/xdph.conf".text = /* kdl */ ''
-                screencopy {
-                    max_fps = 60
-                    allow_token_by_default = true
-                }
-              '';
             };
           }
           {
@@ -137,15 +178,15 @@
                   let
                     stringify =
                       s:
-                      if (lib.isBool s) then
+                      if lib.isBool s then
                         lib.boolToString s
-                      else if (lib.isString s) then
+                      else if lib.isString s then
                         ''"${s}"''
                       else
                         toString s;
 
                     value' =
-                      if (lib.isList value) then
+                      if lib.isList value then
                         # return list as lua table
                         "{ ${lib.join ", " (value |> map stringify)} }"
                       else
@@ -185,7 +226,7 @@
             let
               binds = cfg.keybinds;
 
-              mkFlags = lib.mapAttrsToList (_: value: "name = " + lib.boolToString value) |> lib.join ", ";
+              mkFlags = lib.mapAttrsToList (name: value: "${name} = ${lib.boolToString value}") |> lib.join ", ";
 
               mkBind =
                 name: value:
@@ -203,45 +244,19 @@
               my.hyprland.lua.files =
                 binds
                 |> lib.mapAttrs' (
-                  fileName: binds: {
+                  fileName: keybinds: {
                     name = "keybinds.${fileName}";
-                    value.content = binds |> lib.mapAttrsToList mkBind |> lib.concatLines;
+                    value.content = keybinds |> lib.mapAttrsToList mkBind |> lib.concatLines;
                   }
                 );
             }
 
           )
-          {
-            hj.packages = with pkgs; [
-              hyprshutdown
-              cfg.package
-            ];
-
-            # Allows lua stub file to be accessed from /run/current-system/sw/share/hypr
-            environment.pathsToLink = [ "/share/hypr" ];
-
-            xdg.portal = {
-              enable = true;
-              extraPortals = [
-                pkgs.xdg-desktop-portal-hyprland
-                pkgs.xdg-desktop-portal-gtk
-              ];
-              wlr.enable = false;
-              configPackages = lib.mkDefault [ cfg.package ];
-            };
-
-            systemd.user.settings.Manager = {
-              DefaultEnvironment = "PATH=/run/wrappers/bin:/etc/profiles/per-user/%u/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin:$PATH";
-            };
-
-            programs.xwayland.enable = cfg.withXwayland;
-            programs.uwsm.enable = cfg.withUWSM;
-          }
 
           (lib.mkIf cfg.withAutostart {
             programs.bash.loginShellInit =
               let
-                session =
+                startHyprland =
                   if cfg.withUWSM then # bash
                     "exec uwsm start hyprland-uwsm.desktop"
                   else
@@ -250,7 +265,7 @@
               lib.mkOrder 0 /* bash */ ''
                 # Auto start wayland session on tty1
                 if [[ $(tty) == '/dev/tty1' ]]; then
-                  ${session}
+                  ${startHyprland}
                 fi
               '';
           })
@@ -316,10 +331,10 @@
             type = with lib.types; listOf (either lines str);
             default = [ ];
             description = ''
-              Autostart section of config, strings here will be executed with
+              Lua expressions inserted into the Hyprland start callback:
 
               hl.on("hyprland.start", function()
-                hl.exec_cmd(''${string})
+                ''${string}
               end)
             '';
           };
@@ -353,7 +368,6 @@
                 attrsOf (
                   either str (submodule {
                     options = {
-                      keys = mkOption { type = str; };
                       dispatcher = mkOption { type = str; };
                       flags = mkOption {
                         type = nullOr (attrsOf bool);
@@ -400,6 +414,7 @@
                               Lua file content, set either by specifying a path to a Lua
                               file or by providing a multi-line Lua string.
                             '';
+                            apply = c: if builtins.isPath c then builtins.readFile c else c;
                           };
                           autoLoad = mkOption {
                             type = bool;
@@ -414,7 +429,7 @@
                   );
                 default = { };
                 description = ''
-                  Extra Lua files written under {file}`/nix/store/wrapper.../config/`.
+                  Extra Lua files written under {file}`~/.config/hypr/files/`.
 
                   Attribute names are used as Lua module names and converted to file
                   names with a {file}`.lua` suffix added when missing. For example,

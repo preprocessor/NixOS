@@ -158,8 +158,7 @@ let
               |> lib.filterAttrs (_: { file, ... }: !isSymlinkFile file)
               |> lib.attrNames
               |> lib.imap0 (
-                index: name:
-                {
+                index: name: {
                   envName = "wrapperFile${toString index}";
                   path = files.${name}.path;
                   file = files.${name}.file;
@@ -183,11 +182,7 @@ let
                   mainProgram = binName;
                 };
               }
-              // (
-                stringFiles
-                |> map (f: lib.nameValuePair f.envName f.file)
-                |> lib.listToAttrs
-              )
+              // (stringFiles |> map (f: lib.nameValuePair f.envName f.file) |> lib.listToAttrs)
             )
             /* bash */ ''
               mkdir -p $out
@@ -229,7 +224,9 @@ let
                 wrapProgram "$out/bin/"${mainBin} ${wrapperArgs}
               fi
 
-              ${aliases |> catmap (alias: "ln -sf \"$out/bin/\"${mainBin} \"$out/bin/\"${lib.escapeShellArg alias}")}
+              ${
+                aliases |> catmap (alias: "ln -sf \"$out/bin/\"${mainBin} \"$out/bin/\"${lib.escapeShellArg alias}")
+              }
             '';
       };
     };
@@ -248,7 +245,6 @@ let
               __toString = _: "${placeholder "out"}/${path}";
 
               dir = "${placeholder "out"}/${lib.dirOf path}";
-
               name = lib.baseNameOf path;
             }
           );

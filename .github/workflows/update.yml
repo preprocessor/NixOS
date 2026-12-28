@@ -6,8 +6,7 @@ on:
   #   - cron: 0 */12 * * *
   workflow_dispatch:  # Allow manual triggering
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 concurrency:
   group: update
   cancel-in-progress: false
@@ -59,9 +58,14 @@ jobs:
     needs: update
     if: needs.update.outputs.changed == 'true'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - name: Download pins
         uses: actions/download-artifact@v8
         with:
@@ -82,6 +86,10 @@ jobs:
         run: |
           nix eval --raw .#nixosConfigurations.ramiel.config.system.build.toplevel.drvPath > /dev/null
           nix eval --raw .#nixosConfigurations.xyz.config.system.build.toplevel.drvPath > /dev/null
+      - name: Authenticate git
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh auth setup-git
       - name: Commit and open pull request
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

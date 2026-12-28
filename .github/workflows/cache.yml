@@ -10,6 +10,8 @@ on:
 concurrency:
   group: cache-${{ github.ref }}
   cancel-in-progress: false
+permissions:
+  contents: read
 jobs:
   prepare-matrix:
     name: Check Cache
@@ -25,6 +27,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Install Nix
         uses: DeterminateSystems/nix-installer-action@main
         with:

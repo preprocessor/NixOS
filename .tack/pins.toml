@@ -1,11 +1,12 @@
 [all_follow]
+fenix = "fenix"
 flake-utils = "flake-utils"
 nixpkgs = "nixpkgs"
 rust-overlay = "rust-overlay"
 systems = "systems"
 
 [omit_inputs]
-names = ["flake-compat","pre-commit-hooks","treefmt-nix"]
+names = ["pre-commit-hooks","git-hooks-nix","home-manager","flake-compat","treefmt-nix","nix-darwin"]
 
 [shorturls]
 applefont = "https://devimages-cdn.apple.com/design/resources/download/{path}.dmg"
@@ -50,13 +51,6 @@ type = "fetch"
 [inputs.diffview-plus]
 url = "gh:dlyongemallo/diffview-plus.nvim/ba05af7a295dcd8449bd03ebb3aead8268a5c379"
 type = "fetch"
-
-[inputs.discord-phoenix]
-url = "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/{version}/full.distro"
-group = "discord"
-tag = "x64/{version}/full.distro"
-tags_from = "https://updates.discord.com/distributions/phoenix/manifests/latest?channel=stable&platform=linux&arch=x64"
-type = "fixed"
 
 [inputs.disko]
 url = "gh:nix-community/disko"
@@ -109,12 +103,22 @@ url = "gh:qu8n/mddog"
 group = "cli"
 type = "fetch"
 
+[inputs.nib]
+url = "gh:manic-systems/nib"
+
+[inputs.nixcord]
+url = "gh:4evy/nixcord"
+follows = { nixpkgs-packages = "nixpkgs" }
+group = "discord"
+omit_inputs = ["nixpkgs-ci"]
+type = "flake"
+
 [inputs.nixos-core]
 url = "gh:manic-systems/nixos-core"
 group = "nix"
 
 [inputs.nixpkgs]
-url = "nixpkgs:unstable"
+url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
 group = "nix"
 
 [inputs.nixtopsy]
@@ -182,16 +186,6 @@ type = "fixed"
 [inputs.sops-nix]
 url = "gh:Mic92/sops-nix"
 group = "nix"
-
-[inputs.spicetify-nix]
-url = "gh:Gerg-L/spicetify-nix"
-group = "general"
-
-[inputs.sunbird-so]
-url = "https://github.com/sunbird-tools/sunbird/releases/download/{tag}/libphoenix-linux-x86_64.so"
-group = "discord"
-tag = "v{version}"
-type = "fixed"
 
 [inputs.sxyazi]
 url = "gh:sxyazi/yazi"

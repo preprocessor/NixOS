@@ -8,7 +8,6 @@
     "cliphist-tui-src": "github:SHORiN-KiWATA/cliphist-tui",
     "creamlinux-installer": "github:Novattz/creamlinux-installer",
     "diffview-plus": "github:dlyongemallo/diffview-plus.nvim/ba05af7a295dcd8449bd03ebb3aead8268a5c379",
-    "discord-phoenix": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/{version}/full.distro",
     "disko": "github:nix-community/disko",
     "extra-metadata": "github:boydaihungst/file-extra-metadata.yazi",
     "fish-completion-sync": "github:iynaix/fish-completion-sync",
@@ -20,8 +19,10 @@
     "hjem": "github:feel-co/hjem",
     "lithic": "github:NotAShelf/lithic",
     "mddog": "github:qu8n/mddog",
+    "nib": "github:manic-systems/nib",
+    "nixcord": "github:4evy/nixcord",
     "nixos-core": "github:manic-systems/nixos-core",
-    "nixpkgs": "github:NixOS/nixpkgs/nixpkgs-unstable",
+    "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
     "nixtopsy": "github:amaanq/nixtopsy",
     "nixvim": "github:nix-community/nixvim",
     "ny": "https://devimages-cdn.apple.com/design/resources/download/NY.dmg",
@@ -35,8 +36,6 @@
     "sf-mono": "https://devimages-cdn.apple.com/design/resources/download/SF-Mono.dmg",
     "sf-pro": "https://devimages-cdn.apple.com/design/resources/download/SF-Pro.dmg",
     "sops-nix": "github:Mic92/sops-nix",
-    "spicetify-nix": "github:Gerg-L/spicetify-nix",
-    "sunbird-so": "https://github.com/sunbird-tools/sunbird/releases/download/{tag}/libphoenix-linux-x86_64.so",
     "sxyazi": "github:sxyazi/yazi",
     "systemctl-tui": "github:rgwood/systemctl-tui",
     "tack": "github:manic-systems/tack",
@@ -123,21 +122,13 @@
       "outHash": "sha256-BiV/VfiqYuGwJ6f3GO1oN8yfpKuDGMZ/socAX/nOECE="
     }
   },
-  "discord-phoenix": {
-    "type": "fixed",
-    "url": "https://stable.dl2.discordapp.net/distro/phoenix/stable/linux/x64/2.0.101989/full.distro",
-    "sha256": "sha256-jbN3ewAq93Li1iQM5hy4NgpSqy872LoujK7tUeOGKm4=",
-    "unpack": "file",
-    "tag": "x64/2.0.101989/full.distro",
-    "version": "2.0.101989"
-  },
   "disko": {
     "type": "github",
     "owner": "nix-community",
     "repo": "disko",
-    "rev": "e1bafa5eb173b5449fd61e5cb39ec175418fb15e",
-    "narHash": "sha256-wqU68YYaaIq4x24qBe3IrlnOwxrB5DPYrHY2gbDIcWs=",
-    "lastModified": 1796912355,
+    "rev": "2e99380b326b8007a24c3ab27551a9de8c652e1c",
+    "narHash": "sha256-XwF3dhY89Ztg4EbR8qpMmMKSh+DkQxdv7xvbB/QtM/w=",
+    "lastModified": 1797949780,
     "public": true
   },
   "extra-metadata": {
@@ -213,9 +204,9 @@
     "type": "github",
     "owner": "feel-co",
     "repo": "hjem",
-    "rev": "1b32026163d76a9a4c7825aaf0f1a350babb21d3",
-    "narHash": "sha256-Mg1C5oy6BBuDm9rPtVSLp0MtwaAvqhRV6kK5SMXQ1MU=",
-    "lastModified": 1796609731,
+    "rev": "30de372598c69d4e9e60d8dc475b94ade5374f6d",
+    "narHash": "sha256-olKRa9I/qbBn7Al2xLxLUNc4Bv+vYikOXwHlxkswUTw=",
+    "lastModified": 1797908924,
     "public": true
   },
   "lithic": {
@@ -239,31 +230,47 @@
     },
     "public": true
   },
+  "nib": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "nib",
+    "rev": "32072c2a0a1e947b7e3038d6922d50127850aba5",
+    "narHash": "sha256-WmdnI1mjPavnaz3t1b0GQbAES8FELY3RfesWwLmbfP8=",
+    "lastModified": 1797975575,
+    "public": true
+  },
+  "nixcord": {
+    "type": "github",
+    "owner": "4evy",
+    "repo": "nixcord",
+    "rev": "001a75c1bc6b5ed128498a854ad1b14690dc8474",
+    "narHash": "sha256-IrEfkyEX30op4/a4xXWQzrIQm0yiFH3tS8hp3CXG8wg=",
+    "lastModified": 1798454582,
+    "public": true
+  },
   "nixos-core": {
     "type": "github",
     "owner": "manic-systems",
     "repo": "nixos-core",
-    "rev": "046d5338bae9630f0a0122b186199b31452e96bf",
-    "narHash": "sha256-lCpC81+kYJAHnHtaKAmMhqV8DKYeXU4qRiDQPwXOZVM=",
-    "lastModified": 1796444701,
+    "rev": "39094835860332893ee529b84b9e128aec5cae91",
+    "narHash": "sha256-tOHehBcRADpYrsPnTYvXP2P0vNgNcKlPsv6oatq4pJE=",
+    "lastModified": 1797654461,
     "public": true
   },
   "nixpkgs": {
-    "type": "github",
-    "owner": "NixOS",
-    "repo": "nixpkgs",
-    "rev": "aa994752b26810444f71141fd14eb427c0748824",
-    "narHash": "sha256-TlmpqH6o1ciXoNPdBIHY8RT2AiH9EOpE5wBr7PCz4eI=",
-    "lastModified": 1796878850,
-    "public": true
+    "type": "tarball",
+    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst?lastModified=1797460341&rev=23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+    "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+    "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
+    "lastModified": 1797460341
   },
   "nixtopsy": {
     "type": "github",
     "owner": "amaanq",
     "repo": "nixtopsy",
-    "rev": "3517742d58366babf3aabd3a7688f6fd85e0c8a2",
-    "narHash": "sha256-RH4EUjl0wx+VIzRy6zamLsNzfh+73fCm68OuKf4cdsM=",
-    "lastModified": 1795426408,
+    "rev": "5ffc6b241a98ecdc6942a54850e4102078f2b1d5",
+    "narHash": "sha256-tiXwaUCEQk5SMnH+iBC1tOvum9XJfRTPTqHGCgiB6ts=",
+    "lastModified": 1797866617,
     "public": true
   },
   "nixvim": {
@@ -309,17 +316,17 @@
     "type": "git",
     "url": "https://git.wyspr.xyz/preprocessor/quickcord",
     "ref": "HEAD",
-    "rev": "6995e08be5de5be6461400a25a22cbdf16ebe795",
-    "narHash": "sha256-x0ZjvYK0UtavJk8yZ6AtY++xnqpUHZhs69wpHNFKxz0=",
-    "lastModified": 1797189165
+    "rev": "35b6d5a3e0d9616dc875c68830fe28275bb47f37",
+    "narHash": "sha256-LtLmGSmDEh8nsiv7ba+RC5KBIfjcFe/HJ7l0QmqJtaA=",
+    "lastModified": 1798317913
   },
   "rls": {
     "type": "github",
     "owner": "onelocked",
     "repo": "rls",
-    "rev": "5d0d302ee5d2e5ad9ffb317e822a14eeec7d3d97",
-    "narHash": "sha256-KDv0mSUrgVJ1p4VO8L993+/D4v1G1IAhbkg5UFV/B4E=",
-    "lastModified": 1796411296,
+    "rev": "f6f554154649bdac4f6ea394243c1f4b14740156",
+    "narHash": "sha256-KdpWtALjVe01lAbwa3LOUYbBTA66cczjdpqGk7d2Xic=",
+    "lastModified": 1797724642,
     "public": true
   },
   "rsakura": {
@@ -341,7 +348,7 @@
   "sf-compact": {
     "type": "fixed",
     "url": "https://devimages-cdn.apple.com/design/resources/download/SF-Compact.dmg",
-    "sha256": "sha256-vdUBRbrITmSDsmYSctPF5bSn6Yf8F9LK6kDxsVIXr3A=",
+    "sha256": "sha256-R2AE8EJpRIDKRlar5JNrJ1mOPVhCYViiCWGSeiIRutI=",
     "unpack": "file"
   },
   "sf-mono": {
@@ -353,42 +360,25 @@
   "sf-pro": {
     "type": "fixed",
     "url": "https://devimages-cdn.apple.com/design/resources/download/SF-Pro.dmg",
-    "sha256": "sha256-CtitFyghLPSBIGyYseX4r+bo2XPhTRw30SXW5Uma1u0=",
+    "sha256": "sha256-W5FliCV8KIw7PISpE96NUmipbppqCYofjZFgQodGBcY=",
     "unpack": "file"
   },
   "sops-nix": {
     "type": "github",
     "owner": "Mic92",
     "repo": "sops-nix",
-    "rev": "c60841d57ffe90c58b845298e873b63cca15afdd",
-    "narHash": "sha256-FvrkC+tXHYwaAMUzBfKDwbQIvxBHfwhRmUEOt8Tr8gc=",
-    "lastModified": 1796436265,
+    "rev": "031cadb3ecf121a36c6808fd920bc7475e4215e7",
+    "narHash": "sha256-aE8NIdGrZ/b9c6htSyYU7kl9tEXyLayCduCYMewX1Yw=",
+    "lastModified": 1796704025,
     "public": true
-  },
-  "spicetify-nix": {
-    "type": "github",
-    "owner": "Gerg-L",
-    "repo": "spicetify-nix",
-    "rev": "5bbd2930ff14300a9d90008003d37fe5baa4dd4d",
-    "narHash": "sha256-ehnFBWuqh6wzu7CtBlKBZJt/qxWugEFLNSu2tNPjC3c=",
-    "lastModified": 1795350154,
-    "public": true
-  },
-  "sunbird-so": {
-    "type": "fixed",
-    "url": "https://github.com/sunbird-tools/sunbird/releases/download/v0.8.4/libphoenix-linux-x86_64.so",
-    "sha256": "sha256-bAcPPH0hHtsfo73ingSnN9QiH1eviJtCaqpDWYm1OU8=",
-    "unpack": "file",
-    "tag": "v0.8.4",
-    "version": "0.8.4"
   },
   "sxyazi": {
     "type": "github",
     "owner": "sxyazi",
     "repo": "yazi",
-    "rev": "9d3e1b480ed8e6ddc82a5f500df0d5a9c940dff6",
-    "narHash": "sha256-8f2UvuzeNTceXJpdqewwqccDkvzX/MTlF8Kb+meG4Bk=",
-    "lastModified": 1796979215,
+    "rev": "2e93ed7c780a6dbb134077b75c4e710161e8fbd6",
+    "narHash": "sha256-dkinyEeHy418eHkc2cQ46ZfG/qcU4nfW8yh2czB5umQ=",
+    "lastModified": 1797429606,
     "public": true
   },
   "systemctl-tui": {
@@ -425,9 +415,9 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "tack",
-    "rev": "9402a3b42d9638ab71c08a074e4755730ecb7a61",
-    "narHash": "sha256-dxoyn56hF0karF5GHImcaacMRMTEgOBUMczB423ih1U=",
-    "lastModified": 1796864130,
+    "rev": "1b6636b17927411eb72786824c9af72eccc380fc",
+    "narHash": "sha256-t7rEsteYsjubqro0/5aRFT97Ny4NQu4LDlp8VP88oLs=",
+    "lastModified": 1797867960,
     "public": true
   },
   "tiny5-mono": {
@@ -492,12 +482,12 @@
     "type": "github",
     "owner": "yazi-rs",
     "repo": "plugins",
-    "rev": "bebf71320366393150774da8d497b34471599870",
-    "narHash": "sha256-kbK+i5d97iKc3IavyLqWlTaO4ZiaVBZpmPBqgx0Q+Qk=",
-    "lastModified": 1796653921,
+    "rev": "8fcb469cf3caba1d992a6e60567b8e36b5e7f31b",
+    "narHash": "sha256-fn2QNleFEGxQVQTvFxX7ks6MQ9B5IFKP9/ULEfZK/hc=",
+    "lastModified": 1797400590,
     "archive": {
-      "hash": "sha256-JXx3VrPJt8JBrY4cKZ3Kc+24K9yGgXVq87A3+AzkMIE=",
-      "outHash": "sha256-N2ORofWITYfEj5TzLnhyUeolXBFWfQ9t3VQiYqmAHE0="
+      "hash": "sha256-yIg3wyqh5hoqM4bRSnKXguB38C0eny7NxlECFcF9rr4=",
+      "outHash": "sha256-dd+e4ShE8+mLTRcfdR4/TlbOXLrYtBmFh4MV5OFRksg="
     },
     "public": true
   },
