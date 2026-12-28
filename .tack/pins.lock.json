@@ -140,6 +140,14 @@
     "narHash": "sha256-iPNMy/UGMNMyUg4zRC5X/J427bMM0UStixUNsNIu5zI=",
     "lastModified": 1788870970
   },
+  "fenix": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "fenix",
+    "rev": "2d8b7ddf13dbde7c672784fb3dc9dce9f7adf9a7",
+    "narHash": "sha256-0ncpjIJXktcXMzmo7vffIra7C3X6xG5gl9mcfq9o7Yk=",
+    "lastModified": 1797112326
+  },
   "fish-completion-sync": {
     "type": "github",
     "owner": "iynaix",
@@ -334,9 +342,9 @@
     "type": "github",
     "owner": "onelocked",
     "repo": "rls",
-    "rev": "f6f554154649bdac4f6ea394243c1f4b14740156",
-    "narHash": "sha256-KdpWtALjVe01lAbwa3LOUYbBTA66cczjdpqGk7d2Xic=",
-    "lastModified": 1797724642,
+    "rev": "36e02a02fd84e138ce46326d040c47a10faa11aa",
+    "narHash": "sha256-O0CsGoi8x2Eo6HN1IEknvsxtOHKvPdHyqMr+Zd3Lgug=",
+    "lastModified": 1798321262,
     "public": true
   },
   "rsakura": {
