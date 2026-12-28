@@ -249,11 +249,15 @@ in
         systems = "systems";
         flake-utils = "flake-utils";
         rust-overlay = "rust-overlay";
+        fenix = "fenix";
       };
       omit_inputs.names = [
-        "flake-compat"
         "pre-commit-hooks"
+        "git-hooks-nix"
+        "home-manager"
+        "flake-compat"
         "treefmt-nix"
+        "nix-darwin"
       ];
     };
 
@@ -293,12 +297,16 @@ in
                 preferLocalBuild = true;
               };
 
-              runtimeInputs = [ self'.packages.tack ];
+              runtimeInputs = [
+                self'.packages.tack
+                pkgs.delta
+              ];
 
               text =
                 let
-                  tack = config.tack |> lib.filterAttrsRecursive (_: value: !isNull value); # Toml generator does not like null values
-                  nameValuePairToToml = n: v: "${lib.strings.escapeNixIdentifier n} = ${mapValueToTomlRhs v}";
+                  tack = tackConfig config.tack; # Toml generator does not like null values
+                  tomlKey = key: if builtins.match "[A-Za-z0-9_-]+" key != null then key else lib.toJSON key;
+                  nameValuePairToToml = n: v: "${tomlKey n} = ${mapValueToTomlRhs v}";
                   mapAttrSetToToml = sep: lib.concatMapAttrsStringSep sep nameValuePairToToml;
                   mapValueToTomlRhs = v: if lib.isAttrs v then "{ ${mapAttrSetToToml ", " v} }" else lib.toJSON v;
                   tackOptsToml = # Tack options section
@@ -306,7 +314,7 @@ in
                     |> lib.flip lib.removeAttrs [ "inputs" ]
                     |> lib.concatMapAttrsStringSep "\n" (
                       name: value: ''
-                        [${name}]
+                        [${tomlKey name}]
                         ${value |> mapAttrSetToToml "\n"}
                       ''
                     );
@@ -315,8 +323,8 @@ in
                     |> lib.concatMapAttrsStringSep "\n\n" (
                       name: value:
                       ''
-                        [inputs.${name}]
-                        url = "${value.url}"
+                        [inputs.${tomlKey name}]
+                        url = ${lib.toJSON value.url}
                         ${value |> lib.flip lib.removeAttrs [ "url" ] |> mapAttrSetToToml "\n"}
                       ''
                       |> lib.trim
@@ -362,7 +370,7 @@ in
                     |> lib.concatMap (
                       name:
                       lib.subtractLists (currPatches name) (prevPatches name)
-                      |> map (patch: "tack patch rm ${name} ${lib.escapeShellArg patch}")
+                      |> map (patch: "tack patch rm ${lib.escapeShellArg name} ${lib.escapeShellArg patch}")
                     )
                     |> lib.concatLines
                   }
@@ -370,7 +378,7 @@ in
                   ${
                     oldKeys
                     |> lib.subtractLists newKeys
-                    |> map (removedInput: "tack rm ${removedInput}")
+                    |> map (removedInput: "tack rm ${lib.escapeShellArg removedInput}")
                     |> lib.concatLines
                   }
 
@@ -387,7 +395,7 @@ in
                         newKeys |> lib.filter (name: lib.subtractLists (prevPatches name) (currPatches name) != [ ]);
                     in
                     lib.optionalString (updatedPatchInputs != [ ]) /* bash */ ''
-                      tack patch update ${lib.join " " updatedPatchInputs}
+                      tack patch update ${lib.concatMapStringsSep " " lib.escapeShellArg updatedPatchInputs}
                     ''
                   }
 
@@ -395,7 +403,8 @@ in
                     let
                       updatedInputs = newInputNames ++ changedInputNames;
                     in
-                    lib.optionalString (updatedInputs != [ ]) "tack update ${lib.join " " updatedInputs}"
+                    lib.optionalString (updatedInputs != [ ])
+                      "tack update ${lib.concatMapStringsSep " " lib.escapeShellArg updatedInputs}"
                   }
 
                   ${lib.optionalString (tack != pinsToml) /* bash */ ''
