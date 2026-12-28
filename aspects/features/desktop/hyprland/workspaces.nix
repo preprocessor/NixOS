@@ -24,7 +24,8 @@
         -- Named special workspaces
         for key, name in pairs({
           ["X"] = "scratch",
-          ["G"] = "games",
+          ["A"] = "scratch2",
+          ["G"] = "keepass",
           ["D"] = "discord"
         }) do
           hl.workspace_rule({
@@ -39,8 +40,10 @@
         local on_created_empty = function(ws)
           local selector = ws.id or ws.name
 
-          local ws_exec = function(cmd)
-            hl.dispatch(hl.dsp.exec_cmd(cmd, { workspace = selector }))
+          local ws_exec = function(cmd, opts)
+            local opts = opts or {};
+            table.insert(opts, "workspace", selector)
+            hl.dispatch(hl.dsp.exec_cmd(cmd, opts))
           end
 
           local workspace_action = {
@@ -48,9 +51,6 @@
               ws_exec("steam")
               ws_exec("xdg-open steam://open/friends")
             end,
-
-            -- ["special:discord"] = function()
-            -- end,
 
             ["special:scratch"] = function()
               ws_exec("kitty")
@@ -73,20 +73,11 @@
         hl.on("workspace.active", any_workspace_active)
         hl.on("workspace.special_active", any_workspace_active)
 
-        hl.bind("SUPER + A", hl.dsp.workspace.toggle_special("rice"))
-        hl.bind("SUPER + CTRL + A", hl.dsp.window.move({ workspace = "special:rice" }))
-
-        hl.workspace_rule({
-          workspace = "special:rice",
-          layout = "lua:grid",
-          persistent = true,
-        })
-
         hl.workspace_rule({
           workspace = "s[true]",
           persistent = true,
-          gaps_in = 10,
-          gaps_out = 20,
+          gaps_in = 15,
+          gaps_out = 30,
         })
       '';
     };
