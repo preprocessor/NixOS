@@ -103,6 +103,9 @@ url = "gh:qu8n/mddog"
 group = "cli"
 type = "fetch"
 
+[inputs.ncro]
+url = "github:manic-systems/ncro"
+
 [inputs.nib]
 url = "gh:manic-systems/nib"
 

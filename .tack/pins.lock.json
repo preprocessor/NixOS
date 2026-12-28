@@ -19,6 +19,7 @@
     "hjem": "github:feel-co/hjem",
     "lithic": "github:NotAShelf/lithic",
     "mddog": "github:qu8n/mddog",
+    "ncro": "github:manic-systems/ncro",
     "nib": "github:manic-systems/nib",
     "nixcord": "github:4evy/nixcord",
     "nixos-core": "github:manic-systems/nixos-core",
@@ -228,6 +229,15 @@
       "hash": "sha256-Px4Pob4PC6xjC/Hp+afbTL7scZpYlaJdXzlZo4mV4bg=",
       "outHash": "sha256-l57MVABXNTkm2i5lK6Tb09y4XsNVaQayBPfNxJR/M/M="
     },
+    "public": true
+  },
+  "ncro": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "ncro",
+    "rev": "45aa2149b43dee4f14e149999e6553194c0e20c1",
+    "narHash": "sha256-seIR4yVCQcCjETPQPBMjF0gS7pNZtLJbB8IgsEXSSMk=",
+    "lastModified": 1798161819,
     "public": true
   },
   "nib": {

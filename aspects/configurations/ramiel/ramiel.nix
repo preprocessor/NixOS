@@ -17,6 +17,7 @@
       comms
       btop
       yazi
+      ncro
       rocm
       cli
     ];

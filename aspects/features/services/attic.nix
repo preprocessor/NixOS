@@ -6,7 +6,6 @@
 
   modules.core =
     {
-      constants,
       inputs',
       config,
       pkgs,
@@ -17,25 +16,16 @@
       cfg = config.my.services.attic-ui;
     in
     {
-      config = lib.mkMerge [
-        {
-          nix.settings = {
-            extra-substituters = [ constants.cacheUrl ];
-            extra-trusted-public-keys = [ constants.cacheKey ];
+      config = lib.mkIf cfg.enable {
+        services.nginx.virtualHosts.${cfg.domain} = {
+          enableACME = true;
+          forceSSL = true;
+          root = cfg.package;
+          locations."/" = {
+            tryFiles = "$uri $uri/ /200.html";
           };
-        }
-
-        (lib.mkIf cfg.enable {
-          services.nginx.virtualHosts.${cfg.domain} = {
-            enableACME = true;
-            forceSSL = true;
-            root = cfg.package;
-            locations."/" = {
-              tryFiles = "$uri $uri/ /200.html";
-            };
-          };
-        })
-      ];
+        };
+      };
 
       options.my.services.attic-ui = {
         enable = lib.mkEnableOption { };

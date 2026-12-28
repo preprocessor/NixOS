@@ -182,7 +182,7 @@ nix run .#list-remote-packages
 ```
 The [`cache.yml`](./.github/workflows/cache.yml) workflow consumes that list: it checks
 every output of each package against the cache, builds only the missing ones, and pushes
-them to the Attic cache. `modules.core` adds the public substituters and trusted keys
+them to the Attic cache. `modules.features.ncro` adds the public substituters and trusted keys
 needed to consume that cache.
 
 ## Colorschemes
