@@ -1,6 +1,6 @@
 {
   tack.inputs.nixpkgs = {
-    url = "nixpkgs:unstable";
+    url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
     group = "nix";
   };
 
