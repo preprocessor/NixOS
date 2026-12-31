@@ -5,7 +5,7 @@
       inherit (constants) username;
     in
     {
-      # users.mutableUsers = false;
+      users.mutableUsers = false;
 
       users.users.${username} = {
         description = username;

@@ -2,7 +2,7 @@
   tack.inputs.ncro.url = "github:manic-systems/ncro";
 
   perSystem = { packages', ... }: {
-    remotePackages = packages'.ncro;
+    remotePackages = { inherit (packages') ncro; };
   };
 
   modules.features.ncro = { inputs, ... }: {

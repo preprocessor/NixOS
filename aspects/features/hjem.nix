@@ -1,4 +1,3 @@
-{ inputs, ... }:
 {
   tack.inputs.hjem = {
     url = "gh:feel-co/hjem";
@@ -10,6 +9,7 @@
   modules.core =
     {
       constants,
+      inputs,
       config,
       lib,
       ...

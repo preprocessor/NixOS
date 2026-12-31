@@ -38,6 +38,7 @@
     "sf-mono": "https://devimages-cdn.apple.com/design/resources/download/SF-Mono.dmg",
     "sf-pro": "https://devimages-cdn.apple.com/design/resources/download/SF-Pro.dmg",
     "sops-nix": "github:Mic92/sops-nix",
+    "sunbird": "github:sunbird-tools/sunbird/c165a6e86cfc09f3a0b9dd24f4bd745e2e7bb757",
     "sxyazi": "github:sxyazi/yazi",
     "systemctl-tui": "github:rgwood/systemctl-tui",
     "tack": "github:manic-systems/tack",
@@ -128,9 +129,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "disko",
-    "rev": "2e99380b326b8007a24c3ab27551a9de8c652e1c",
-    "narHash": "sha256-XwF3dhY89Ztg4EbR8qpMmMKSh+DkQxdv7xvbB/QtM/w=",
-    "lastModified": 1797949780,
+    "rev": "8eca3aab851775a085ffac33064f23d25af1ae5d",
+    "narHash": "sha256-QAeC6HlmUwsCD/99BMtaN+iAP7cKx+dgJThEjwyKbn0=",
+    "lastModified": 1798698284,
     "public": true
   },
   "extra-metadata": {
@@ -145,9 +146,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "fenix",
-    "rev": "2d8b7ddf13dbde7c672784fb3dc9dce9f7adf9a7",
-    "narHash": "sha256-0ncpjIJXktcXMzmo7vffIra7C3X6xG5gl9mcfq9o7Yk=",
-    "lastModified": 1797112326
+    "rev": "757b2ac18143970ba45009f8d809ea76bcc59f10",
+    "narHash": "sha256-WL2OgzSqwHhEZ4HJlI2k4GCI8+ibVhZ8uygg5vvNmo0=",
+    "lastModified": 1797947096
   },
   "fish-completion-sync": {
     "type": "github",
@@ -214,9 +215,9 @@
     "type": "github",
     "owner": "feel-co",
     "repo": "hjem",
-    "rev": "30de372598c69d4e9e60d8dc475b94ade5374f6d",
-    "narHash": "sha256-olKRa9I/qbBn7Al2xLxLUNc4Bv+vYikOXwHlxkswUTw=",
-    "lastModified": 1797908924,
+    "rev": "04b767d09f57e95ecda5f7d789286d321f0f353c",
+    "narHash": "sha256-d65suGvH/3uH2nP3FkYe3fv7nE9YkrVuZfgRdUyMBGQ=",
+    "lastModified": 1798681745,
     "public": true
   },
   "lithic": {
@@ -253,9 +254,9 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "nib",
-    "rev": "32072c2a0a1e947b7e3038d6922d50127850aba5",
-    "narHash": "sha256-WmdnI1mjPavnaz3t1b0GQbAES8FELY3RfesWwLmbfP8=",
-    "lastModified": 1797975575,
+    "rev": "5a4fa6de6bab5d47ffa35b1379f5bf6237b8470c",
+    "narHash": "sha256-LxMK4VI5X5ecCoctEW6IdfDiTfT/nlkILKm9k/a6RUQ=",
+    "lastModified": 1798725720,
     "public": true
   },
   "nixcord": {
@@ -271,25 +272,25 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "nixos-core",
-    "rev": "39094835860332893ee529b84b9e128aec5cae91",
-    "narHash": "sha256-tOHehBcRADpYrsPnTYvXP2P0vNgNcKlPsv6oatq4pJE=",
-    "lastModified": 1797654461,
+    "rev": "137a4a40c4ebdd746bf599e67a12d9f98b8d0d83",
+    "narHash": "sha256-dWdsEKaU7sfc2QZjLz3H+EwEOWsJlGquGeIqsItnMAw=",
+    "lastModified": 1798259060,
     "public": true
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst?lastModified=1797460341&rev=23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-    "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-    "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
-    "lastModified": 1797460341
+    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1155246.0a961f2ba865/nixexprs.tar.zst?lastModified=1798585937&rev=0a961f2ba865a8881a7689536f72d7a37a9b0c9b",
+    "rev": "0a961f2ba865a8881a7689536f72d7a37a9b0c9b",
+    "narHash": "sha256-LNNNUudYrY2Rjkjh9I+2lI4ZL5zYsYkN26Wcy152fX0=",
+    "lastModified": 1798585937
   },
   "nixtopsy": {
     "type": "github",
     "owner": "amaanq",
     "repo": "nixtopsy",
-    "rev": "5ffc6b241a98ecdc6942a54850e4102078f2b1d5",
-    "narHash": "sha256-tiXwaUCEQk5SMnH+iBC1tOvum9XJfRTPTqHGCgiB6ts=",
-    "lastModified": 1797866617,
+    "rev": "1f299302a45773fc7fba08623097c7ca377ca800",
+    "narHash": "sha256-gi+xWzk9mcprs9c0FgyBGgpztRDVZ4Ec/XqH3deRNq8=",
+    "lastModified": 1798605274,
     "public": true
   },
   "nixvim": {
@@ -400,6 +401,19 @@
     "lastModified": 1796704025,
     "public": true
   },
+  "sunbird": {
+    "type": "github",
+    "owner": "sunbird-tools",
+    "repo": "sunbird",
+    "rev": "c165a6e86cfc09f3a0b9dd24f4bd745e2e7bb757",
+    "narHash": "sha256-Ncvv+lOFjvVVQuULLnkq+rBeweYLbZvEjn6N00LpNms=",
+    "lastModified": 1798419620,
+    "archive": {
+      "hash": "sha256-WGnBFd0gmVN4caVAHbwjlySpoy235f84QTYO9xaL+fM=",
+      "outHash": "sha256-AmToH736vKRvqHg+7vLH2reViyrL0MyNIJnLBLTGrw0="
+    },
+    "public": true
+  },
   "sxyazi": {
     "type": "github",
     "owner": "sxyazi",
@@ -443,9 +457,9 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "tack",
-    "rev": "1b6636b17927411eb72786824c9af72eccc380fc",
-    "narHash": "sha256-t7rEsteYsjubqro0/5aRFT97Ny4NQu4LDlp8VP88oLs=",
-    "lastModified": 1797867960,
+    "rev": "2741f7199d35ac2faddd8fc74308a0e38a141655",
+    "narHash": "sha256-mUYfI5lbwkV+JiMpxanKvu4cvsJfK4gISxoOIbumCg8=",
+    "lastModified": 1798678734,
     "public": true
   },
   "tiny5-mono": {
@@ -473,9 +487,9 @@
     "type": "git",
     "url": "https://git.wyspr.xyz/preprocessor/wxyz",
     "ref": "HEAD",
-    "rev": "295824b66cc459fde56891fa042a2386f881cc17",
-    "narHash": "sha256-TER2soAaAkziP+/1r83JHyCX680yCEL1L/Fin4xdqCI=",
-    "lastModified": 1796407457
+    "rev": "50168a0383647b494efd3ae74fb1f7d15e1279b9",
+    "narHash": "sha256-LB14DmefcMf81in+t2F7vuGCerxnec+qh7wdMrwRJl0=",
+    "lastModified": 1798663161
   },
   "yazi-fuzzy-search": {
     "type": "github",

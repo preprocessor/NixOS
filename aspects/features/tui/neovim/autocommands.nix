@@ -41,7 +41,7 @@
       autocmd('TextYankPost', {
         group = augroup('highlight_yank'),
         callback = function()
-          (vim.hl or vim.highlight).on_yank()
+          vim.hl.hl_op()
         end,
       })
 

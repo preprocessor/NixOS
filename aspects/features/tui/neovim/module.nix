@@ -6,12 +6,14 @@ top: {
 
   modules.features.neovim =
     {
+      constants,
+      hostName,
       inputs,
       config,
       scheme,
+      self',
       pkgs,
       lib,
-      constants,
       ...
     }:
     let
@@ -89,9 +91,9 @@ top: {
                     ${lib.getExe cfg.package} --server "$NVIM" --remote-send '<C-\><C-n><cmd>close<cr>'
                     ${lib.getExe cfg.package} --server "$NVIM" --remote-expr "v:lua.LazygitEdit([==[$file]==], $line)" >/dev/null
                   elif [ "$line" -gt 0 ]; then
-                    exec nvim-focus "+$line" "$file"
+                    exec ${lib.getExe nvimFocus} "+$line" "$file"
                   else
-                    exec nvim-focus "$file"
+                    exec ${lib.getExe nvimFocus} "$file"
                   fi
                 '';
               };
@@ -159,6 +161,8 @@ top: {
                     inputs
                     pkgs
                     constants
+                    hostName
+                    self'
                     ;
 
                   dependencies = lib.genAttrs [ "yazi" "lazygit" ] (pkg: {

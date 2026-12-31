@@ -193,6 +193,12 @@ type = "fixed"
 url = "gh:Mic92/sops-nix"
 group = "nix"
 
+[inputs.sunbird]
+url = "gh:sunbird-tools/sunbird/c165a6e86cfc09f3a0b9dd24f4bd745e2e7bb757"
+frozen = true
+group = "discord"
+type = "fetch"
+
 [inputs.sxyazi]
 url = "gh:sxyazi/yazi"
 group = "yazi"
