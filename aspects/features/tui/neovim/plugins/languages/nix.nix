@@ -8,7 +8,11 @@
   };
 
   modules.features.nixvim =
-    { self', pkgs, ... }:
+    { constants, self', pkgs, hostName, ... }:
+    let
+      flakeExpr = ''builtins.getFlake ("git+file://" + toString ${constants.cfgdir})'';
+      hostExpr = "(${flakeExpr}).nixosConfigurations.${hostName}";
+    in
     {
       plugins = {
         nix = {
@@ -26,6 +30,14 @@
               nix = [ "nixfmt" ];
             };
           };
+        };
+      };
+      lsp.servers.nixd = {
+        enable = true;
+        config.settings.nixd = {
+          nixpkgs.expr = "${hostExpr}.pkgs";
+          formatting.command = [ "nixfmt" ];
+          options.nixos.expr = "${hostExpr}.options";
         };
       };
       lsp.servers.nib = {

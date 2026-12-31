@@ -31,6 +31,7 @@
     "proton-cachyos": "https://github.com/CachyOS/proton-cachyos/releases/download/{tag}/proton-cachyos-{version}-slr-x86_64_v3.tar.xz",
     "proton-ge": "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/{tag}/{tag}-x86_64.tar.gz",
     "quickcord": "git+https://git.wyspr.xyz/preprocessor/quickcord",
+    "ratspace": "github:orhun/ratspace",
     "rls": "github:onelocked/rls",
     "rsakura": "github:preprocessor/rsakura",
     "sf-compact": "https://devimages-cdn.apple.com/design/resources/download/SF-Compact.dmg",
@@ -337,6 +338,15 @@
     "rev": "35b6d5a3e0d9616dc875c68830fe28275bb47f37",
     "narHash": "sha256-LtLmGSmDEh8nsiv7ba+RC5KBIfjcFe/HJ7l0QmqJtaA=",
     "lastModified": 1798317913
+  },
+  "ratspace": {
+    "type": "github",
+    "owner": "orhun",
+    "repo": "ratspace",
+    "rev": "47558810cb7945c4ac6c7d48e7200012be56d224",
+    "narHash": "sha256-w591xwmfUI8I+9Tn+u8qmv1+iL45KE60OwWWi83ugn0=",
+    "lastModified": 1798710880,
+    "public": true
   },
   "rls": {
     "type": "github",

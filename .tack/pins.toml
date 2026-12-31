@@ -161,6 +161,9 @@ url = "xyz:quickcord"
 group = "discord"
 type = "flake"
 
+[inputs.ratspace]
+url = "gh:orhun/ratspace"
+
 [inputs.rls]
 url = "gh:onelocked/rls"
 
