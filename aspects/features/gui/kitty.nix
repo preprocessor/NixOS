@@ -51,14 +51,10 @@
           |> lib.listToAttrs;
 
         my.hyprland = {
-          startup =
-            let
-              cfg = config.my.kitty;
-            in
-            [
-              ''hl.exec_cmd("${lib.getExe cfg.package}", { workspace = "2 silent" })''
-              ''hl.exec_cmd("${lib.getExe cfg.package}", { workspace = "2 silent" })''
-            ];
+          startup = [
+            ''hl.exec_cmd("${lib.getExe cfg.package}", { workspace = "2 silent" })''
+            ''hl.exec_cmd("${lib.getExe cfg.package}", { workspace = "2 silent" })''
+          ];
 
           lua.files."keybinds.kitty".content = /* lua */ ''
             local kitty_cwd = function(exec, exec_ops)

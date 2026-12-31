@@ -69,7 +69,7 @@
           defaultEndpoint = attic.settings."api-endpoint";
           defaultCache = "main";
           upstreamFallback = true;
-          publicKeys.main = constants.cacheKey;
+          publicKeys.main = "main:Rz328YhW+fhUPvBBhMyJyaF6XVOTh5oAzMKr0RO3ySQ=";
           specs."Cache" = "Attic";
           presets = [
             {

@@ -24,6 +24,10 @@
       tunnelAuthority =
         if cfg.tunnelPort == 443 then cfg.domain else "${cfg.domain}:${toString cfg.tunnelPort}";
 
+      # GoAccess' JS falls back to its local --port if --ws-url omits a port,
+      # so the tunnel port must always be explicit here.
+      wsUrl = "wss://${cfg.domain}:${toString cfg.tunnelPort}/ws";
+
       ExecStart = pkgs.writeShellScript "goaccess-start" ''
         set -eu
 
@@ -46,7 +50,7 @@
           --real-time-html
           --addr=127.0.0.1
           --port=${toString cfg.port}
-          --ws-url=wss://${tunnelAuthority}/ws
+          --ws-url=${wsUrl}
           --origin=https://${tunnelAuthority}
           --output=${dataDir}/index.html
           --db-path=${dataDir}/db

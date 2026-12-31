@@ -74,7 +74,7 @@
         |> lib.flip lib.genAttrs (key: input.${key}.${system});
 
       # This is a hand-rolled version of flake-parts' withSystem.
-      # withSystem: builds the "perSystem specialArgs" bundle for one system and hands it to a callback f.
+      # withSystem: builds the specialArgs bundle for each system in `perSystem` hands it to a callback `f`.
       withSystem =
         system: f:
         f rec {
@@ -102,7 +102,7 @@
           # Same idea but for this flake's own outputs, this gives you self'.packages.foo.
           self' = systemInput system self;
 
-          # packages': a convenience layer on top of inputs'.<name>.packages
+          # packages': a convenience layer on top of inputs'.<name>.packages, slightly cursed.
           #
           # So now:
           #   packages'.someInput
