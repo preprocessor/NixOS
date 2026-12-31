@@ -1,5 +1,5 @@
 {
-  modules.features.desktop = { scheme, ... }: {
+  modules.features.hyprland = { scheme, ... }: {
     my.hyprland = {
       lua.files = {
         "keybinds.hide_windows".content = /* lua */ ''

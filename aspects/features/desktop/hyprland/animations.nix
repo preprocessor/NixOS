@@ -1,5 +1,5 @@
 {
-  modules.features.desktop = {
+  modules.features.hyprland = {
     my.hyprland.lua.files."animations".content = /* lua */ ''
       hl.config({
         animations = {

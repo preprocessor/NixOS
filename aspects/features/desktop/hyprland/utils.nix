@@ -1,5 +1,5 @@
 {
-  modules.features.desktop = {
+  modules.features.hyprland = {
     my.hyprland.lua.pre = ''utils = require("files.utils")'';
 
     my.hyprland.lua.files."utils" = {

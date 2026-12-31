@@ -1,5 +1,5 @@
 {
-  modules.features.desktop = {
+  modules.features.hyprland = {
     my.hyprland.enable = true;
 
     my.hyprland.lua.files."general".content = /* lua */ ''

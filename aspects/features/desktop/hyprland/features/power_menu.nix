@@ -1,5 +1,5 @@
 {
-  modules.features.desktop =
+  modules.features.hyprland =
     { pkgs, ... }:
     let
       powercontrols = pkgs.writeShellScript "powercontrols" ''

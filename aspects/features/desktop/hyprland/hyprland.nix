@@ -380,7 +380,7 @@
 
           lua =
             let
-              apply = c: if builtins.isPath c then (builtins.readFile c) else c;
+              apply = c: if builtins.isPath c then builtins.readFile c else c;
             in
             {
               pre = mkOption {

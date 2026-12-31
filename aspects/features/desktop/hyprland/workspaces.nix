@@ -1,5 +1,5 @@
 {
-  modules.features.desktop = {
+  modules.features.hyprland = {
     my.hyprland.lua.files = {
       "workspaces".content = /* lua */ ''
         for i = 1, 5 do

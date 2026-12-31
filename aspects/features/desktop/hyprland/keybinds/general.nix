@@ -1,5 +1,5 @@
 {
-  modules.features.desktop =
+  modules.features.hyprland =
     _:
 
     {

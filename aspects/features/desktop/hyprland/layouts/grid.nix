@@ -1,5 +1,5 @@
 {
-  modules.features.desktop = {
+  modules.features.hyprland = {
     my.hyprland.lua.files = {
       "layouts.grid".content = /* lua */ ''
         hl.layout.register("grid", {

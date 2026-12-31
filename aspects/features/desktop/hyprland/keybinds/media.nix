@@ -1,5 +1,5 @@
 {
-  modules.features.desktop =
+  modules.features.hyprland =
     { pkgs, lib, ... }:
     let
       playerctl = lib.getExe pkgs.playerctl;

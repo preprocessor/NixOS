@@ -1,5 +1,5 @@
 {
-  modules.features.desktop = {
+  modules.features.hyprland = {
     my.hyprland.lua.files = {
       "keybinds.windowing".content = /* lua */ ''
         -- Focus windows or workspaces with j/k

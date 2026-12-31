@@ -9,6 +9,7 @@
       sudolessReboot
       kdeconnect
       bluetooth
+      hyprland
       printing
       desktop
       gaming
