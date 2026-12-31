@@ -8,11 +8,7 @@
   };
 
   modules.features.nixvim =
-    { constants, self', pkgs, hostName, ... }:
-    let
-      flakeExpr = ''builtins.getFlake ("git+file://" + toString ${constants.cfgdir})'';
-      hostExpr = "(${flakeExpr}).nixosConfigurations.${hostName}";
-    in
+    { self', pkgs, ... }:
     {
       plugins = {
         nix = {
@@ -32,14 +28,7 @@
           };
         };
       };
-      lsp.servers.nixd = {
-        enable = true;
-        config.settings.nixd = {
-          nixpkgs.expr = "${hostExpr}.pkgs";
-          formatting.command = [ "nixfmt" ];
-          options.nixos.expr = "${hostExpr}.options";
-        };
-      };
+
       lsp.servers.nib = {
         enable = true;
         package = self'.packages.nib;
@@ -50,12 +39,20 @@
           ];
           filetypes = [ "nix" ];
           root_markers = [
-            "nib.toml"
+            ".nib.toml"
+            ".nib"
             "flake.nix"
             ".git"
           ];
+          # nib reads editor settings from initializationOptions
+          # (see https://github.com/manic-systems/nib/blob/main/docs/configuration.md#editor-settings).
+          init_options.nib = {
+            configuration = { };
+            configurationPreference = "editorFirst";
+          };
         };
       };
+
       extraPackages = with pkgs; [ nixfmt-rs ];
     };
 }
