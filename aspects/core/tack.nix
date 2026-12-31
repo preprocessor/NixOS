@@ -299,7 +299,7 @@ in
 
               runtimeInputs = [
                 self'.packages.tack
-                pkgs.delta
+                pkgs.hunk
               ];
 
               text =
@@ -408,7 +408,7 @@ in
                   }
 
                   ${lib.optionalString (tack != pinsToml) /* bash */ ''
-                    delta "$TMP_PINS" "$PINS_FILE" || true
+                    git diff --no-index -- "$TMP_PINS" "$PINS_FILE" | TERM=dumb GIT_PAGER=hunk hunk pager || true
                   ''}
                 '';
             }

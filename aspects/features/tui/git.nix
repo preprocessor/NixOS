@@ -1,9 +1,8 @@
 {
   modules.core = { pkgs, ... }: {
     hj.packages = [
-      pkgs.gh
-      pkgs.hunk
       pkgs.diffnav
+      pkgs.gh
     ];
 
     programs.git = {
@@ -19,14 +18,6 @@
         };
         merge = {
           conflictStyle = "zdiff3";
-        };
-        diff = {
-          colorMoved = "default";
-        };
-        pager = {
-          diff = "diffnav";
-          show = "diffnav";
-          log = "diffnav";
         };
         user.name = "preprocessor";
         user.email = "5649544+preprocessor@users.noreply.github.com";

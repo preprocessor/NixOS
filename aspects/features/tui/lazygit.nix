@@ -52,95 +52,89 @@
       };
     };
 
-  modules.features.desktop =
-    { config, lib, ... }:
-    {
-      my.lazygit = {
-        enable = true;
+  modules.features.desktop = {
+    my.lazygit = {
+      enable = true;
 
-        settings = {
-          git = {
-            autoFetch = false;
-            overrideGpg = true;
-            update = {
-              days = 365;
-              method = "never";
-            };
-            diffRenderers = [
-              { command = "${lib.getExe config.my.delta.package}"; }
-              { command = "${lib.getExe config.my.delta.package} --side-by-side"; }
+      settings = {
+        git = {
+          autoFetch = false;
+          overrideGpg = true;
+          update = {
+            days = 365;
+            method = "never";
+          };
+        };
+
+        color = {
+          ui = true;
+
+          diff-highlight = {
+            oldNormal = "red bold";
+            oldHighlight = "red bold 52";
+            newNormal = "green bold";
+            newHighlight = "green bold 22";
+          };
+
+          diff = {
+            meta = "11";
+            frag = "magenta bold";
+            func = "146 bold";
+            commit = "yellow bold";
+            old = "red bold";
+            new = "green bold";
+            whitespace = "red reverse";
+          };
+        };
+
+        gui = {
+          expandFocusedSidePanel = true;
+          expandedSidePanelWeight = 2;
+          filterMode = "fuzzy";
+          showNumstatInFilesView = true;
+          showPanelJumps = false;
+          showRandomTip = false;
+          sidePanelWidth = 0.25;
+          border = "single";
+          mouseEvents = false;
+
+          sidePanels = [
+            [
+              "files"
+              "worktrees"
+              "submodules"
+            ]
+            [
+              "branches"
+              "remotes"
+              "tags"
+            ]
+            [
+              "commits"
+              "reflog"
+              "stash"
+            ]
+          ];
+        };
+
+        keybinding = {
+          universal = {
+            jumpToBlock = [
+              "1"
+              "2"
+              "3"
             ];
+            focusMainView = "4";
           };
+        };
 
-          color = {
-            ui = true;
-
-            diff-highlight = {
-              oldNormal = "red bold";
-              oldHighlight = "red bold 52";
-              newNormal = "green bold";
-              newHighlight = "green bold 22";
-            };
-
-            diff = {
-              meta = "11";
-              frag = "magenta bold";
-              func = "146 bold";
-              commit = "yellow bold";
-              old = "red bold";
-              new = "green bold";
-              whitespace = "red reverse";
-            };
-          };
-
-          gui = {
-            expandFocusedSidePanel = true;
-            expandedSidePanelWeight = 2;
-            filterMode = "fuzzy";
-            showNumstatInFilesView = true;
-            showPanelJumps = false;
-            showRandomTip = false;
-            sidePanelWidth = 0.25;
-            border = "single";
-            mouseEvents = false;
-
-            sidePanels = [
-              [
-                "files"
-                "worktrees"
-                "submodules"
-              ]
-              [
-                "branches"
-                "remotes"
-                "tags"
-              ]
-              [
-                "commits"
-                "reflog"
-                "stash"
-              ]
-            ];
-          };
-
-          keybinding = {
-            universal = {
-              jumpToBlock = [
-                "1"
-                "2"
-                "3"
-              ];
-              focusMainView = "4";
-            };
-          };
-
-          os = {
-            # edit = ''if [ -n "$NVIM" ]; then nvim --server $NVIM --remote-send '<C-\><C-n><cmd>close<cr>' && nvim --server $NVIM --remote {{filename}}; else nvim {{filename}}; fi'';
-            # editAtLine = ''if [ -n "$NVIM" ]; then nvim --server $NVIM --remote-send '<C-\><C-n><cmd>close<cr>' && nvim --server $NVIM --remote +{{line}} {{filename}}; else nvim +{{line}} {{filename}}; fi'';
-            editInTerminal = true;
-          };
+        os = {
+          # edit = ''if [ -n "$NVIM" ]; then nvim --server $NVIM --remote-send '<C-\><C-n><cmd>close<cr>' && nvim --server $NVIM --remote {{filename}}; else nvim {{filename}}; fi'';
+          # editAtLine = ''if [ -n "$NVIM" ]; then nvim --server $NVIM --remote-send '<C-\><C-n><cmd>close<cr>' && nvim --server $NVIM --remote +{{line}} {{filename}}; else nvim +{{line}} {{filename}}; fi'';
+          editInTerminal = true;
         };
       };
     };
+  };
 
 }
