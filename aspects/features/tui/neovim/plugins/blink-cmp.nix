@@ -56,7 +56,10 @@
           completion = {
             # experimental auto-brackets support
             accept.auto_brackets.enabled = true;
-            ghost_text.enabled = false;
+            ghost_text = {
+              enabled = true;
+              show_without_selection = true;
+            };
             list.selection = {
               preselect = false;
               auto_insert = true;
@@ -74,10 +77,10 @@
           sources = {
             default = [
               "lsp"
+              "buffer"
+              "ripgrep"
               "path"
               "snippets"
-              # "buffer"
-              # "ripgrep"
               # "dictionary"
             ];
             providers = {
@@ -95,7 +98,7 @@
                 async = true;
                 module = "blink-ripgrep";
                 name = "Ripgrep";
-                score_offset = 100;
+                score_offset = -10;
                 opts = {
                   prefix_min_len = 3;
                   context_size = 5;
