@@ -9,8 +9,7 @@
       sudolessReboot
       kdeconnect
       bluetooth
-      hyprland
-      quickshell
+      ratspace
       printing
       desktop
       gaming
