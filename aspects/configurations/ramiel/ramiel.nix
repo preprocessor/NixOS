@@ -10,6 +10,7 @@
       kdeconnect
       bluetooth
       hyprland
+      quickshell
       printing
       desktop
       gaming
