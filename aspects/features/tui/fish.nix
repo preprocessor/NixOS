@@ -10,7 +10,6 @@
       packages',
       inputs,
       config,
-      lib,
       ...
     }:
     {

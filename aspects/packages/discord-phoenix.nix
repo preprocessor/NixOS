@@ -189,7 +189,7 @@
       };
     in
     {
-      legacyPackages.sunbird = pkgs.rustPlatform.buildRustPackage (finalAttrs: {
+      legacyPackages.sunbird = pkgs.rustPlatform.buildRustPackage (_finalAttrs: {
         pname = "sunbird";
         version = sunbirdVersion;
         src = inputs.sunbird;
